@@ -1,0 +1,38 @@
+/* Neutral reading surface; status and measurement semantics retain their own colors. */
+:root{--ink:#292c29;--ink-soft:#5d615d;--surface:#fffefa;--paper:#f3f2ee;--surface-2:#eeede8;--line:#d8d9d1;--line-soft:#e3e4dc;--blue:#4c5950;--blue-deep:#343f38;--blue-soft:#e6e9e1;--shadow:0 4px 18px #27282009}
+body{color:var(--ink);background:#f3f2ee}main{min-width:0}body .topnav{background:#f9f8f2db;border:1px solid #ffffffd9;box-shadow:0 5px 20px #30362c08}.brand-mark,.btn.primary{background:#424b43;color:white;border-color:#424b43}.card-icon,.exp-icon{background:#e8eae3!important;color:#464f46!important}.hero h1 em,.hero-eyebrow,.card-go,.workspace-tools .btn,.home-toolbar a,.home-toolbar h2,.data-status,.report-jump button,.exp-card h3,.exp-title-row h2,.meta-head,.principle summary,.fs-title,.exp-title-row .tagrow span{color:#495148}.hero-eyebrow:before{background:#777966}.exp-card,.fieldset,.figure-card,.report-page .report{background:#fffefa}.exp-card{border-color:#deded5}.exp-card:hover{border-color:#aaa998}.btn:focus-visible,a:focus-visible,article:focus-visible,select:focus-visible,input:focus-visible{outline-color:#8a8271}.measure-tabs button.active,.report-toolbar,.result-box{background:#e9ebe4;color:#353c35}.report-toolbar{z-index:2}.report-jump{padding:10px 14px}.chart-block,.chart-container,.figure-card{background:#faf9f5}.figure-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}.figure-canvas{height:370px}.figure-card h3{font-family:Georgia,SimSun,serif;font-size:17px}.workspace-nav-stage.lg-stage{background:linear-gradient(115deg,#e4e4dc,#d5d8d2)}.workspace-nav-stage .lg-segment-option:focus-visible{outline-color:#685e51}#app .workspace-nav-stage{min-height:64px;padding:5px 8px}.workspace-nav-stage .lg-dock .lg-segment-option,.workspace-nav-stage .lg-dock .lg-segment-indicator{min-height:46px;height:46px}.data-table input:focus{background:#eeefe8;border-color:#778274}.data-table tr:focus-within{background:#f4f4ee}.data-table th,.rtable th,.formula.sub{background:#f0f0e9}.report-jump button,.fieldset legend{color:#535b50}.ux-dialog{background:#faf9f5}.export-preview{background:#e6e6df}.ux-dialog .controls label{min-width:125px}.report-page .rsection{scroll-margin-top:230px}.export-preview img{user-select:auto;-webkit-touch-callout:default}.workspace-nav-stage .lg-segment-option span{font-weight:550}
+@media(max-width:760px){#app .workspace-nav-stage{padding:4px 2px;min-height:58px}.workspace-nav-stage .lg-segment-option span{font-size:12px}.report-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.report-jump .btn{white-space:normal;text-align:left;justify-content:flex-start}.figure-canvas{height:335px}.report-page .rsection{scroll-margin-top:210px}body .chart-block,body .figure-card{min-width:0}.rtable-wrap{max-width:100%}.ux-dialog header{gap:8px}.ux-dialog .controls label{min-width:115px}}
+.workspace-nav-stage{overflow:clip}.workspace-nav-stage .lg-segment-bar{min-width:0}.portfolio-return{font-size:13px;color:#414a40}
+.report-page,.report-page .rsection{position:relative}.report-page{overflow-x:clip}.report-page .formula,.report-page .table-scroll{max-width:100%;overflow-x:auto}.report-page .report-toolbar{flex-wrap:wrap}
+.brand-short{display:none}@media(max-width:430px){.topnav .brand-text{display:none}.brand-short{display:inline;font-size:13px;white-space:nowrap}.topnav .nav-links{gap:1px}.topnav .nav-links a,.topnav .nav-links button{padding-inline:5px}}
+@media(max-width:400px){.workspace-nav-stage .lg-segment-option{padding-inline:1px}.workspace-nav-stage .lg-segment-option span{font-size:11px}}
+@media print{.chart-block,.figure-card{background:white}*{backdrop-filter:none!important}.report-head{color:#222!important}}
+.print-chart{display:none}
+@page{margin:12mm 13mm}
+.reading-preview{display:block;margin-top:16px;padding:9px 12px;border-inline-start:3px solid #92a08d;background:#f2f3ed;white-space:pre-line;line-height:1.8;font-size:13px;font-variant-numeric:tabular-nums;color:#414a40}
+.bridge-ranges{margin-top:16px;font-size:13px}.bridge-ranges summary{cursor:pointer;color:#485746}.bridge-ranges table{width:100%;margin-top:12px;font-variant-numeric:tabular-nums}.bridge-ranges p{margin-top:8px;color:#575d55}
+[data-experiment="kelvin"] .settings-strip label:has(:is(#set-P,#set-k,#set-t)){display:none}
+.export-progress{display:block;width:100%;height:5px;accent-color:#657962}.export-progress[hidden]{display:none}
+.measure-layout>*,.exp-form fieldset{min-width:0}
+@media (max-width:600px){
+  [data-experiment="kelvin"] #exp-form .data-table,[data-experiment="kelvin"] #exp-form .data-table tbody{display:block;width:100%;min-width:0}
+  [data-experiment="kelvin"] #exp-form .data-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  [data-experiment="kelvin"] #exp-form .data-table tbody tr{display:block;margin:6px 0 12px}
+  [data-experiment="kelvin"] #exp-form .data-table td{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,42%);align-items:center;gap:5px;text-align:left}
+  [data-experiment="kelvin"] #exp-form .data-table .rowlab{display:block;background:#edeee7;color:#485244}
+  [data-experiment="kelvin"] #exp-form .data-table td[data-label]::before{content:attr(data-label);font-size:12px}
+  [data-experiment="kelvin"] #exp-form .data-table input{width:100%;min-width:0}
+}
+@media(min-width:900px){body[data-device="desktop"]:not(.more-experiments) #view-home .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.more-experiments) .exp-card .card-desc{min-height:0}}
+@keyframes paper-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shade-in{from{opacity:0}to{opacity:1}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .exp-card,.card-go,.btn,.data-table td,.data-table input,.drop-zone,.export-preview img{transition:transform .16s ease,background-color .16s,border-color .16s,box-shadow .16s,opacity .16s}
+  .exp-card:focus-visible .card-go,.exp-card:hover .card-go{transform:translateX(4px)}
+  .btn:active:enabled{transform:translateY(1px)}
+  .fieldset:not([hidden]),.image-grid .image-card,.ux-dialog[open],.bridge-ranges[open] table{animation:paper-reveal .19s ease-out both}
+  .ux-dialog[open]::backdrop{animation:shade-in .16s ease-out}
+  .export-preview[aria-busy="true"] img{opacity:.5}
+}
+@media (prefers-reduced-motion:reduce){.exp-card,.card-go,.btn,.ux-dialog,.fieldset,.data-table input,.image-card,.export-preview img,.toast,.workspace-page{transition:none!important;animation:none!important}.exp-card:hover,.btn:active:enabled{transform:none!important}}
+@media print{.report-page{overflow:visible}.report-page .print-chart{display:block;width:100%;height:auto;max-width:100%}.report-page .chart-block:has(.print-chart) .chart-container{display:none!important}.report-page .formula{overflow:visible}.chart-block,.report-images figure{break-inside:avoid}}

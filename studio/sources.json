@@ -1,0 +1,26 @@
+[
+  {
+    "name": "design-systems",
+    "url": "https://github.com/ruiqichenbiec/design-systems",
+    "revision": "7a424c93b9be13cf835b91ea67495fec2ec0584e",
+    "license": "MIT",
+    "category": "视觉体系",
+    "retrieved": "2026-12-01"
+  },
+  {
+    "name": "lieflat-charts",
+    "url": "https://github.com/larashero3-dotcom/lieflat-charts",
+    "revision": "4b4e75bde11cbef44263de769f3705db54bbb277",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "category": "图表、演示与报告",
+    "retrieved": "2026-12-01"
+  },
+  {
+    "name": "ui-moments",
+    "url": "https://github.com/guanmo-ai/ui-moments",
+    "revision": "a82d4693aa965034e676f0abf3bd4fcbdac8243c",
+    "license": "MIT，部分组件另有第三方许可",
+    "category": "交互与动效",
+    "retrieved": "2026-12-01"
+  }
+]

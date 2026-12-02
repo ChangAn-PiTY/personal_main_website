@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestures · UI Moments Originals</title>
+  <meta name="description" content="UI Moments original gesture and physics controls: swipe to confirm, pull to refresh, elastic string, domino row, rocker switch, scrub wave, snap grid, radial menu, step track and breath orb.">
+  <link rel="icon" href="../../assets/icon.svg">
+  <script src="../../assets/embed.js"></script>
+  <script>
+    // Standalone pages follow the site theme; embedded pages take it from embed.js.
+    (() => {
+      const root = document.documentElement;
+      if (root.dataset.embedded) return;
+      let theme;
+      try { theme = localStorage.getItem('ui-moments-theme'); } catch {}
+      root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="interaction.css">
+  <style>
+    @font-face { font-family: Geist; src: url('../../assets/fonts/Geist-latin-wght.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+    /* Monochrome tokens. Only the Color set adds hues of its own. */
+    :root {
+      color-scheme: light;
+      --page: #fafafa;
+      --surface: #f2f2f3;
+      --raised: #fff;
+      --ink: #18181b;
+      --muted: #6b6b72;
+      --rail: rgb(24 24 27 / .11);
+      --line: rgb(24 24 27 / .09);
+      --accent: #18181b;
+      --on-accent: #fafafa;
+      --accent-soft: rgb(24 24 27 / .07);
+      --danger: var(--ink);
+      --danger-soft: rgb(24 24 27 / .1);
+      --shadow: 0 1px 2px rgb(0 0 0 / .1), 0 6px 18px rgb(0 0 0 / .07);
+      --spring: cubic-bezier(.3, 1.45, .5, 1);
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --font: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0b0b0c;
+      --surface: #161618;
+      --raised: #232326;
+      --ink: #fafafa;
+      --muted: #9a9aa1;
+      --rail: rgb(250 250 250 / .13);
+      --line: rgb(250 250 250 / .09);
+      --accent: #fafafa;
+      --on-accent: #0b0b0c;
+      --accent-soft: rgb(250 250 250 / .09);
+      --danger-soft: rgb(250 250 250 / .12);
+      --shadow: 0 1px 2px rgb(0 0 0 / .5), 0 8px 24px rgb(0 0 0 / .35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: var(--page); }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 400 14px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+    button, input, output { font: inherit; color: inherit; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-underline-offset: .25em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    .page { max-width: 1040px; padding: 0 28px; margin-inline: auto; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 24px; font-size: 12px; color: var(--muted); }
+    .masthead nav { display: flex; align-items: center; gap: 16px; }
+    .brand { color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .site-link { text-decoration: none; }
+    .site-link:hover { color: var(--ink); }
+    .theme { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: none; color: var(--muted); }
+    .theme:hover { color: var(--ink); }
+    .theme svg { width: 15px; height: 15px; }
+    .intro { margin: clamp(48px, 10vh, 96px) 0 26px; }
+    .intro p:first-child { margin: 0 0 8px; font: 500 11px/1.4 ui-monospace, monospace; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(30px, 6vw, 44px); letter-spacing: -.05em; line-height: 1.1; font-weight: 680; }
+    .intro p:last-child { margin: 12px 0 0; max-width: 34em; color: var(--muted); }
+
+    .samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .sample { min-width: 0; }
+    .stage {
+      position: relative;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      height: 220px;
+      border-radius: 22px;
+      background: var(--surface);
+      container-type: size;
+      overflow: hidden;
+    }
+    .caption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 11px 4px 0; }
+    .caption h2 { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 650; }
+    .caption p, .credit { margin: 0; font-size: 12px; color: var(--muted); }
+    .credit { margin: 40px 0 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+    /* Controls scale with the card; pointer maths always uses real geometry. */
+    .widget { display: grid; place-items: center; transition: scale .3s var(--ease); }
+    @container (max-height: 160px) { .widget { scale: .82; } }
+    @container (max-width: 215px) { .widget { scale: .8; } }
+    @container (max-height: 128px) { .widget { scale: .7; } }
+    @container (max-width: 180px) { .widget { scale: .66; } }
+    @container (min-height: 300px) and (min-width: 440px) { .widget { scale: 1.35; } }
+
+    .sets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
+    .sets a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 13px; text-decoration: none; }
+    .sets a:hover { color: var(--ink); border-color: var(--rail); }
+    .sets a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
+    [data-embedded] .sets { display: none; }
+    .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    [data-gallery-active="false"] *, [data-gallery-active="false"] *::before { animation-play-state: paused !important; }
+
+    /* Swipe to Confirm */
+    .swipe { position: relative; width: 220px; height: 52px; border-radius: 26px; background: var(--rail); overflow: hidden; touch-action: pan-y; }
+    .swipe::before { position: absolute; inset: 0; content: ''; border-radius: 26px; background: var(--accent-soft); transform: scaleX(calc(.23 + .77 * var(--progress, 0))); transform-origin: left; }
+    .swipe-hint { position: absolute; inset: 0 0 0 64px; display: flex; align-items: center; justify-content: center; gap: 3px; color: var(--muted); opacity: calc(1 - var(--progress, 0)); }
+    .swipe-hint span { margin-inline-end: 5px; font-size: 11px; font-weight: 570; white-space: nowrap; }
+    .swipe-hint i { width: 8px; height: 8px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; rotate: 45deg; animation: swipe-hint 1.6s ease-in-out calc(var(--n) * .16s) infinite; }
+    @keyframes swipe-hint { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }
+    .swipe[data-drag] .swipe-hint i { animation: none; opacity: clamp(.2, calc(.35 + var(--progress, 0) * 2 - var(--n) * .38), 1); }
+    .swipe-knob { position: absolute; top: 4px; left: 4px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); transform: translateX(calc(var(--x, 0) * 1px)); transition: scale 130ms var(--return-ease); cursor: grab; touch-action: pan-y; }
+    .swipe[data-drag] .swipe-knob { scale: .96; transition: scale var(--press-duration) var(--press-ease); cursor: grabbing; }
+    .swipe-knob:focus-visible { outline-offset: -4px; outline-color: var(--on-accent); }
+    .swipe-knob svg { grid-area: 1 / 1; transition: opacity .2s, scale .3s var(--spring); }
+    .swipe-knob .done { opacity: 0; scale: .4; }
+    .swipe[data-done] .swipe-knob .go { opacity: 0; scale: .4; }
+    .swipe[data-done] .swipe-knob .done { opacity: 1; scale: 1; }
+
+    /* Pull to Refresh */
+    .pull { position: relative; width: 196px; height: 138px; border-radius: 16px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; cursor: grab; touch-action: pan-x; }
+    .pull-spin { position: absolute; top: 10px; left: 50%; width: 22px; height: 22px; margin-left: -11px; opacity: var(--o, 0); rotate: calc(var(--p, 0) * 270deg); }
+    .pull-spin circle { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 50; stroke-dashoffset: calc(50 - var(--p, 0) * 38); }
+    .pull[data-state="loading"] .pull-spin { opacity: 1; animation: pull-spin .7s linear infinite; }
+    @keyframes pull-spin { to { rotate: 1turn; } }
+    .pull-list { display: grid; gap: 8px; padding: 14px; transform: translateY(calc(var(--y, 0) * 1px)); transition: scale 130ms var(--return-ease); }
+    .pull[data-drag] .pull-list { scale: .96; }
+    .pull-row { display: grid; grid-template-columns: 20px 1fr; align-items: center; gap: 8px; }
+    .pull-row b { width: 20px; height: 20px; border-radius: 50%; background: var(--rail); }
+    .pull-row span { height: 6px; border-radius: 3px; background: var(--rail); width: var(--w); }
+    .pull-row[data-new] b { background: var(--ink); }
+    .pull-row[data-new] { animation: pull-new .5s var(--ease); }
+    @keyframes pull-new { from { opacity: 0; translate: 0 -10px; } }
+
+    /* Elastic String */
+    .string { width: 220px; height: 120px; cursor: grab; touch-action: pan-x; }
+    .string svg { width: 100%; height: 100%; overflow: visible; }
+    .string[data-pointer-active] svg, .wave-bars[data-pointer-active] { scale: .96; }
+    .string path { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+    .string circle { fill: var(--ink); }
+
+    /* Domino Row */
+    .domino { display: flex; align-items: flex-end; gap: 13px; height: 80px; padding: 0 18px 0 0; }
+    .domino i { width: 9px; height: 54px; border-radius: 3px; background: var(--ink); transform-origin: 100% 100%; transition: transform .32s cubic-bezier(.5,0,.75,0) calc((6 - var(--n)) * 55ms), opacity .3s; opacity: calc(1 - var(--n) * .06); }
+    .domino[aria-pressed="true"] i { transform: rotate(68deg); transition: transform .32s cubic-bezier(.5,0,.75,0) calc(var(--n) * 70ms); }
+
+    /* Rocker Switch */
+    .rocker { position: relative; width: 92px; height: 52px; padding: 0; border: 0; border-radius: 12px; background: var(--rail); perspective: 260px; }
+    .rocker-face { position: absolute; inset: 4px; display: grid; grid-template-columns: 1fr 1fr; place-items: center; border-radius: 9px; background: linear-gradient(90deg, var(--raised) 50%, color-mix(in srgb, var(--raised) 80%, var(--ink)) 50%); box-shadow: var(--shadow); transform: rotateY(-13deg); transition: transform .45s var(--spring), background .3s; }
+    .rocker[aria-checked="true"] .rocker-face { transform: rotateY(13deg); background: linear-gradient(90deg, color-mix(in srgb, var(--raised) 80%, var(--ink)) 50%, var(--raised) 50%); }
+    .rocker-face svg { width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2.2; stroke-linecap: round; transition: stroke .3s; }
+    .rocker[aria-checked="true"] .rocker-face .on, .rocker[aria-checked="false"] .rocker-face .off { stroke: var(--ink); }
+
+    /* Scrub Wave */
+    .wave { display: flex; align-items: center; gap: 10px; }
+    .wave-play { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+    .wave-play svg { width: 14px; height: 14px; fill: currentColor; }
+    .wave-play .pause, .wave-play[aria-pressed="true"] .play { display: none; }
+    .wave-play[aria-pressed="true"] .pause { display: block; }
+    .wave-bars { position: relative; display: flex; align-items: center; gap: 2px; height: 48px; cursor: grab; touch-action: pan-y; border-radius: 6px; }
+    .wave-bars i { width: 3px; height: var(--h); border-radius: 2px; background: var(--rail); transition: background .15s; }
+    .wave-bars i[data-on] { background: var(--ink); }
+
+    /* Snap Grid */
+    .snap { position: relative; display: grid; grid-template-columns: repeat(3, 40px); gap: 6px; padding: 6px; border-radius: 14px; background: var(--rail); outline-offset: 4px; }
+    .snap i { height: 40px; border-radius: 9px; border: 1.5px dashed color-mix(in srgb, var(--ink) 18%, transparent); }
+    .snap-tile { position: absolute; top: 6px; left: 6px; width: 40px; height: 40px; border-radius: 9px; background: var(--accent); box-shadow: var(--shadow); transform: translate(var(--tx), var(--ty)); transition: scale 130ms var(--return-ease); cursor: grab; touch-action: none; }
+    .snap[data-drag] .snap-tile { transition: scale var(--press-duration) var(--press-ease); scale: .96; cursor: grabbing; }
+
+    /* Radial Menu */
+    .radial { position: relative; display: grid; place-items: center; width: 180px; height: 130px; }
+    .radial-main { position: absolute; bottom: 18px; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); z-index: 1; }
+    .radial-main svg { width: 22px; height: 22px; transition: rotate .4s var(--spring); }
+    .radial-main[aria-expanded="true"] svg { rotate: 45deg; }
+    .radial-items button { position: absolute; bottom: 24px; left: calc(50% - 20px); display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--raised); box-shadow: var(--shadow); transform: translate(0, 0) scale(.2); opacity: 0; transition: transform .45s var(--spring) calc((3 - var(--n)) * 30ms), opacity .2s; }
+    .radial-items[data-open] button { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 1; transition-delay: calc(var(--n) * 45ms); }
+    .radial-items button:hover { background: var(--surface); }
+    .radial-items svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+
+    /* Step Track */
+    .steps { display: grid; justify-items: center; gap: 16px; }
+    .steps-track { position: relative; display: flex; justify-content: space-between; width: 190px; }
+    .steps-track::before, .steps-line { position: absolute; top: 50%; left: 8px; right: 8px; height: 2px; margin-top: -1px; content: ''; background: var(--rail); }
+    .steps-line { right: auto; width: calc((100% - 16px) * var(--f)); background: var(--ink); transition: width .5s var(--ease); }
+    .steps-track i { position: relative; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--rail); background: var(--surface); transition: border-color .3s, background .3s; }
+    .steps-track i[data-on] { border-color: var(--ink); background: var(--ink); }
+    .steps-track i[data-current] { animation: step-pop .45s var(--spring); }
+    @keyframes step-pop { 50% { scale: 1.35; } }
+    .steps-nav { display: flex; gap: 8px; }
+    .steps-nav button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--raised); }
+    .steps-nav button:disabled { opacity: .35; cursor: default; }
+
+    /* Breath Orb */
+    .orb { position: relative; display: grid; place-items: center; width: 130px; height: 130px; padding: 0; border: 0; border-radius: 50%; background: none; }
+    .orb span { position: absolute; inset: 0; border-radius: 50%; animation: orb-breathe 8s ease-in-out infinite; }
+    .orb .core { inset: 24%; background: var(--ink); }
+    .orb .ring { border: 1.5px solid color-mix(in srgb, var(--ink) 35%, transparent); animation-delay: -.25s; }
+    .orb .ring-2 { inset: -6%; border-color: color-mix(in srgb, var(--ink) 15%, transparent); animation-delay: -.5s; }
+    .orb[aria-pressed="true"] span { animation-play-state: paused; }
+    @keyframes orb-breathe { 0%, 100% { scale: .62; } 50% { scale: 1; } }
+    @media (prefers-reduced-motion: reduce) { .orb span, .swipe-hint i { animation: none; } }
+
+    [data-single] .samples { grid-template-columns: 1fr; }
+    [data-single] .sample { width: min(100%, 420px); }
+    [data-embedded] body, [data-embedded] html { background: var(--surface); }
+    [data-embedded] .page, [data-embedded] .sample { width: 100%; max-width: none; padding: 0; }
+    [data-embedded] .intro, [data-embedded] .masthead, [data-embedded] .credit, [data-embedded] .caption, [data-embedded] .tide-hint { display: none; }
+    [data-embedded] .stage { height: 100dvh; border-radius: 0; }
+
+    @media (max-width: 820px) { .samples { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) {
+      .page { padding: 0 18px; }
+      .samples { grid-template-columns: 1fr; }
+      .stage { height: 190px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
+    }
+    [data-gallery-active="false"] * { transition-duration: 0s !important; transition-delay: 0s !important; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="../../">UI Moments</a>
+      <nav>
+        <a class="site-link" id="gallery-link" href="../../">Gallery ↗</a>
+        <a class="site-link" id="all-controls" href="./gestures.html" hidden>Whole set ↗</a>
+        <button class="theme" id="theme" type="button" aria-label="Toggle theme"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14Z" fill="currentColor"/></svg></button>
+      </nav>
+    </header>
+    <main>
+      <header class="intro">
+        <p>UI Moments Originals</p>
+        <h1>Gestures</h1>
+        <p>Ten tactile controls built on drag, spring and rhythm. Wordless and monochrome, and every one works from the keyboard.</p>
+      </header>
+      <nav class="sets" aria-label="Original sets"><a href="./index.html">Core</a><a href="./visual.html">Visual</a><a href="./gestures.html" aria-current="page">Gestures</a><a href="./actions.html">Actions</a><a href="./inputs.html">Forms</a><a href="./color.html">Color</a></nav>
+
+      <div class="samples">
+        <section class="sample" id="swipe-confirm" aria-labelledby="swipe-title">
+          <div class="stage"><div class="widget"><div class="swipe" style="--x:0">
+            <span class="swipe-hint" aria-hidden="true"><span>Slide to confirm</span><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></span>
+            <button class="swipe-knob" type="button" aria-labelledby="swipe-title" aria-describedby="swipe-status"><svg class="icon go" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-4-4 4 4-4 4"/></svg><svg class="icon done" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button>
+            <span class="sr-only" id="swipe-status" aria-live="polite"></span>
+          </div></div></div>
+          <div class="caption"><h2 id="swipe-title">Swipe to Confirm</h2><p>Drag to the end</p></div>
+        </section>
+
+        <section class="sample" id="pull-refresh" aria-labelledby="pull-title">
+          <div class="stage"><div class="widget"><div class="pull" tabindex="0" role="button" aria-labelledby="pull-title" aria-describedby="pull-status">
+            <svg class="pull-spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+            <div class="pull-list" aria-hidden="true"></div>
+            <span class="sr-only" id="pull-status" aria-live="polite"></span>
+          </div></div></div>
+          <div class="caption"><h2 id="pull-title">Pull to Refresh</h2><p>Drag down</p></div>
+        </section>
+
+        <section class="sample" id="elastic-string" aria-labelledby="string-title">
+          <div class="stage"><div class="widget"><div class="string" tabindex="0" role="img" aria-label="Elastic string: drag it and let go, or press Space to pluck">
+            <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M14 60 Q110 60 206 60"/><circle cx="14" cy="60" r="5"/><circle cx="206" cy="60" r="5"/></svg>
+          </div></div></div>
+          <div class="caption"><h2 id="string-title">Elastic String</h2><p>Pluck it</p></div>
+        </section>
+
+        <section class="sample" id="domino-row" aria-labelledby="domino-title">
+          <div class="stage"><div class="widget"><button class="domino bare" type="button" aria-pressed="false" aria-labelledby="domino-title" style="border:0;background:none">
+            <i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i>
+          </button></div></div>
+          <div class="caption"><h2 id="domino-title">Domino Row</h2><p>Tap to topple</p></div>
+        </section>
+
+        <section class="sample" id="rocker-switch" aria-labelledby="rocker-title">
+          <div class="stage"><div class="widget"><button class="rocker" type="button" role="switch" aria-checked="false" aria-labelledby="rocker-title">
+            <span class="rocker-face" aria-hidden="true"><svg class="on" viewBox="0 0 16 16"><path d="M8 3v10"/></svg><svg class="off" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/></svg></span>
+          </button></div></div>
+          <div class="caption"><h2 id="rocker-title">Rocker Switch</h2><p>Tap to rock</p></div>
+        </section>
+
+        <section class="sample" id="scrub-wave" aria-labelledby="wave-title">
+          <div class="stage"><div class="widget"><div class="wave">
+            <button class="wave-play" type="button" aria-pressed="false" aria-label="Play"><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg></button>
+            <div class="wave-bars" role="slider" tabindex="0" aria-labelledby="wave-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"></div>
+          </div></div></div>
+          <div class="caption"><h2 id="wave-title">Scrub Wave</h2><p>Drag to scrub</p></div>
+        </section>
+
+        <section class="sample" id="snap-grid" aria-labelledby="snap-title">
+          <div class="stage"><div class="widget"><div class="snap" tabindex="0" role="application" aria-labelledby="snap-title" aria-describedby="snap-status">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="snap-tile" aria-hidden="true"></span>
+            <span class="sr-only" id="snap-status" aria-live="polite"></span>
+          </div></div></div>
+          <div class="caption"><h2 id="snap-title">Snap Grid</h2><p>Drag the tile</p></div>
+        </section>
+
+        <section class="sample" id="radial-menu" aria-labelledby="radial-title">
+          <div class="stage"><div class="widget"><div class="radial">
+            <div class="radial-items" inert>
+              <button type="button" aria-label="Like" style="--n:0"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5s-6-3.7-6-8.2A3.4 3.4 0 0 1 10 6a3.4 3.4 0 0 1 6 2.3c0 4.5-6 8.2-6 8.2Z"/></svg></button>
+              <button type="button" aria-label="Save" style="--n:1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3.5h9v13l-4.5-3-4.5 3z"/></svg></button>
+              <button type="button" aria-label="Share" style="--n:2"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.5V3.5m0 0-3.5 3.5M10 3.5l3.5 3.5M4.5 10.5v5h11v-5"/></svg></button>
+              <button type="button" aria-label="Delete" style="--n:3"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6h11M8 6V4h4v2M6 6l.7 10h6.6L14 6"/></svg></button>
+            </div>
+            <button class="radial-main" type="button" aria-expanded="false" aria-labelledby="radial-title"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+          </div></div></div>
+          <div class="caption"><h2 id="radial-title">Radial Menu</h2><p>Tap to open</p></div>
+        </section>
+
+        <section class="sample" id="step-track" aria-labelledby="steps-title">
+          <div class="stage"><div class="widget steps">
+            <div class="steps-track" role="progressbar" aria-labelledby="steps-title" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2" style="--f:.333"><span class="steps-line"></span><i data-on></i><i data-on></i><i></i><i></i></div>
+            <div class="steps-nav"><button type="button" data-step="-1" aria-label="Previous step"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button><button type="button" data-step="1" aria-label="Next step"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button></div>
+          </div></div>
+          <div class="caption"><h2 id="steps-title">Step Track</h2><p>Step through</p></div>
+        </section>
+
+        <section class="sample" id="breath-orb" aria-labelledby="orb-title">
+          <div class="stage"><div class="widget"><button class="orb" type="button" aria-pressed="false" aria-label="Pause breathing"><span class="ring ring-2"></span><span class="ring"></span><span class="core"></span></button></div></div>
+          <div class="caption"><h2 id="orb-title">Breath Orb</h2><p>Breathe along</p></div>
+        </section>
+      </div>
+    </main>
+    <footer class="credit">Designed and built by UI Moments. Released under the <a href="../../LICENSE">MIT License</a>.</footer>
+  </div>
+
+  <script type="module">
+    import { bindDrag, rubberBand, springValue, vibrateOnTouch } from "./interaction.mjs";
+
+    const root = document.documentElement;
+    const params = new URLSearchParams(location.search);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const motionEnabled = () => !reducedMotion.matches && root.dataset.galleryActive !== 'false';
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+    // One control per view: #id when opened directly, ?sample=id when embedded in the gallery.
+    const sections = $$('.sample');
+    function showSelectedSample() {
+      const id = location.hash.slice(1) || (root.dataset.embedded && params.get('sample'));
+      const selected = sections.find(section => section.id === id) || (root.dataset.embedded && sections[0]);
+      root.toggleAttribute('data-single', Boolean(selected));
+      for (const section of sections) section.hidden = Boolean(selected && section !== selected);
+      $('#gallery-link').hidden = Boolean(selected);
+      $('#all-controls').hidden = !selected;
+    }
+    showSelectedSample();
+    addEventListener('hashchange', showSelectedSample);
+
+    $('#theme').addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('ui-moments-theme', root.dataset.theme); } catch {}
+    });
+
+    /* ---------- Swipe to Confirm ---------- */
+    {
+      const track = $('.swipe');
+      const knob = $('.swipe-knob', track);
+      const status = $('#swipe-status');
+      const max = () => track.offsetWidth - 52;
+      let origin, scale, timer, completion;
+      const position = springValue([0], ([x]) => {
+        track.style.setProperty('--x', x);
+        track.style.setProperty('--progress', clamp(x / max(), 0, 1));
+      }, motionEnabled);
+      function confirm(event) {
+        position.to([max()]);
+        track.dataset.done = '';
+        status.textContent = 'Confirmed';
+        if (motionEnabled()) completion = knob.animate(
+          [{scale: '.96'}, {scale: '1.06'}, {scale: '1'}],
+          {duration: 260, easing: 'cubic-bezier(.2,.9,.34,1.16)'},
+        );
+        vibrateOnTouch(event);
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          delete track.dataset.done;
+          status.textContent = '';
+          position.to([0]);
+        }, 1600);
+      }
+      reducedMotion.addEventListener('change', () => completion?.cancel());
+      bindDrag(knob, {
+        horizontal: true,
+        start(event) {
+          if (track.hasAttribute('data-done')) return false;
+          position.stop();
+          scale = track.getBoundingClientRect().width / track.offsetWidth || 1;
+          origin = event.clientX / scale - position.value[0];
+          track.dataset.drag = '';
+        },
+        move(event) {
+          const extent = max();
+          const x = event.clientX / scale - origin;
+          const snap = extent - 12;
+          position.set([rubberBand(x > snap && x < extent ? snap + Math.sqrt((x - snap) / 12) * 12 : x, 0, extent, 20)]);
+        },
+        end(event, {released, vx}) {
+          delete track.dataset.drag;
+          const x = position.value[0];
+          const velocity = vx / scale;
+          if (released && (x >= max() * .88 || (x > max() * .32 && velocity > 450 && x + velocity * .12 >= max()))) {
+            confirm(event);
+          } else {
+            position.to([0], [velocity * .4]);
+          }
+        },
+      });
+      knob.addEventListener('click', event => { if (event.detail === 0 && track.dataset.done === undefined) confirm(); });
+    }
+
+    /* ---------- Pull to Refresh ---------- */
+    {
+      const pull = $('.pull');
+      const list = $('.pull-list', pull);
+      const spin = $('.pull-spin', pull);
+      const status = $('#pull-status');
+      const widths = ['70%', '52%', '84%', '60%', '76%', '46%'];
+      let count = 0, origin = 0, scale = 1;
+      function row(fresh) {
+        const item = document.createElement('div');
+        item.className = 'pull-row';
+        item.innerHTML = `<b></b><span style="--w:${widths[count++ % widths.length]}"></span>`;
+        if (fresh) item.dataset.new = '';
+        return item;
+      }
+      list.append(row(), row(), row(), row());
+      const set = y => {
+        pull.style.setProperty('--y', y);
+        spin.style.setProperty('--p', clamp(y / 56, 0, 1).toFixed(3));
+        spin.style.setProperty('--o', clamp(y / 30, 0, 1).toFixed(3));
+      };
+      const position = springValue([0], ([y]) => set(y), motionEnabled);
+      function refresh(event) {
+        if (pull.dataset.state) return;
+        pull.dataset.state = 'loading';
+        status.textContent = 'Refreshing';
+        position.to([44]);
+        vibrateOnTouch(event);
+        setTimeout(() => {
+          $$('[data-new]', list).forEach(item => delete item.dataset.new);
+          list.prepend(row(true));
+          list.lastElementChild.remove();
+          delete pull.dataset.state;
+          status.textContent = 'Updated';
+          position.to([0]);
+        }, 1100);
+      }
+      bindDrag(pull, {
+        start(event) {
+          if (pull.dataset.state) return false;
+          position.stop();
+          scale = pull.getBoundingClientRect().width / pull.offsetWidth || 1;
+          origin = event.clientY / scale - position.value[0];
+          pull.dataset.drag = '';
+        },
+        move(event) {
+          const distance = event.clientY / scale - origin;
+          position.set([rubberBand(distance <= 0 ? distance * .35 : distance, 0, 46, 22)]);
+        },
+        end(event, {released, vy}) {
+          delete pull.dataset.drag;
+          const y = position.value[0];
+          if (released && (y > 45 || (y > 28 && vy / scale > 420))) refresh(event);
+          else position.to([0], [vy / scale * .25]);
+        },
+      });
+      pull.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        refresh();
+      });
+    }
+
+    /* ---------- Elastic String: a damped wave after you let go ---------- */
+    {
+      const box = $('.string');
+      const path = $('path', box);
+      const svg = $('svg', box);
+      let x = 110, origin, units;
+      const position = springValue([0], ([y]) => {
+        path.setAttribute('d', `M14 60 Q${x.toFixed(1)} ${(60 + y * 2).toFixed(1)} 206 60`);
+      }, motionEnabled);
+      const toSvg = event => new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      bindDrag(box, {
+        start(event) {
+          position.stop();
+          origin = toSvg(event).y / 2 - position.value[0];
+          units = 1 / Math.abs(svg.getScreenCTM().d);
+        },
+        move(event) {
+          const point = toSvg(event);
+          x = clamp(point.x, 40, 180);
+          position.set([rubberBand(point.y / 2 - origin, -24, 24, 14)]);
+        },
+        end(_event, {vy}) { position.to([0], [vy * units * .23]); },
+      });
+      box.addEventListener('keydown', event => {
+        if (event.key !== ' ' && event.key !== 'Enter') return;
+        event.preventDefault();
+        x = 110;
+        position.set([motionEnabled() ? 20 : 0]);
+        position.to([0]);
+      });
+    }
+
+    /* ---------- Domino Row ---------- */
+    {
+      const row = $('.domino');
+      row.addEventListener('click', () => row.setAttribute('aria-pressed', String(row.getAttribute('aria-pressed') !== 'true')));
+    }
+
+    /* ---------- Rocker Switch ---------- */
+    {
+      const rocker = $('.rocker');
+      rocker.addEventListener('click', () => rocker.setAttribute('aria-checked', String(rocker.getAttribute('aria-checked') !== 'true')));
+    }
+
+    /* ---------- Scrub Wave ---------- */
+    {
+      const bars = $('.wave-bars');
+      const play = $('.wave-play');
+      const heights = [12, 20, 30, 18, 38, 44, 26, 16, 34, 40, 22, 14, 28, 42, 36, 20, 12, 24, 38, 30, 18, 26, 44, 32, 16, 22, 34, 20, 14, 10];
+      const items = heights.map(h => {
+        const bar = document.createElement('i');
+        bar.style.setProperty('--h', h + 'px');
+        return bars.appendChild(bar);
+      });
+      let value = 35, frame = 0;
+      function set(next) {
+        value = clamp(next, 0, 100);
+        const lit = Math.round(value / 100 * items.length);
+        items.forEach((bar, index) => bar.toggleAttribute('data-on', index < lit));
+        bars.setAttribute('aria-valuenow', Math.round(value));
+        bars.setAttribute('aria-valuetext', `${Math.round(value)} percent`);
+      }
+      function stop() { cancelAnimationFrame(frame); frame = 0; play.setAttribute('aria-pressed', 'false'); play.setAttribute('aria-label', 'Play'); }
+      function run(last) {
+        frame = requestAnimationFrame(now => {
+          if (!motionEnabled()) return stop();
+          set(value + (now - last) / 60);
+          if (value >= 100) { set(0); return stop(); }
+          run(now);
+        });
+      }
+      play.addEventListener('click', () => {
+        if (frame) return stop();
+        position.stop();
+        play.setAttribute('aria-pressed', 'true');
+        play.setAttribute('aria-label', 'Pause');
+        run(performance.now());
+      });
+      let box;
+      const position = springValue([value], ([next]) => set(next), motionEnabled);
+      function fromPointer(event) {
+        position.set([(event.clientX - box.left) / box.width * 100]);
+      }
+      bindDrag(bars, {
+        horizontal: true,
+        start(event) {
+          if (frame) stop();
+          position.stop();
+          box = bars.getBoundingClientRect();
+          fromPointer(event);
+        },
+        move: fromPointer,
+        end(_event, {released, vx}) {
+          const velocity = vx / box.width * 100;
+          position.to([clamp(value + (released ? velocity * .07 : 0), 0, 100)], [velocity * .3]);
+        },
+      });
+      bars.addEventListener('keydown', event => {
+        const delta = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[event.key];
+        if (event.key === 'Home') set(0); else if (event.key === 'End') set(100); else if (delta !== undefined) set(value + delta); else return;
+        event.preventDefault();
+        position.stop();
+      });
+      set(value);
+    }
+
+    /* ---------- Snap Grid: the tile springs into the nearest cell ---------- */
+    {
+      const grid = $('.snap');
+      const tile = $('.snap-tile', grid);
+      const status = $('#snap-status');
+      const pitch = 46;
+      let cell = [1, 1], origin, scale;
+      const position = springValue([pitch, pitch], ([x, y]) => {
+        tile.style.setProperty('--tx', x + 'px');
+        tile.style.setProperty('--ty', y + 'px');
+      }, motionEnabled);
+      function place(col, row, velocity) {
+        cell = [clamp(col, 0, 2), clamp(row, 0, 2)];
+        position.to(cell.map(value => value * pitch), velocity);
+        status.textContent = `Row ${cell[1] + 1}, column ${cell[0] + 1}`;
+      }
+      bindDrag(tile, {
+        start(event) {
+          position.stop();
+          scale = grid.getBoundingClientRect().width / grid.offsetWidth || 1;
+          origin = [event.clientX / scale - position.value[0], event.clientY / scale - position.value[1]];
+          grid.dataset.drag = '';
+        },
+        move(event) {
+          const point = [event.clientX / scale, event.clientY / scale];
+          position.set(point.map((value, axis) => rubberBand(value - origin[axis], 0, 2 * pitch, 12)));
+        },
+        end(event, {released, vx, vy}) {
+          delete grid.dataset.drag;
+          const velocity = [vx / scale, vy / scale];
+          const [col, row] = position.value.map((value, axis) => Math.round((value + clamp(velocity[axis] * .06, -pitch, pitch)) / pitch));
+          place(col, row, velocity.map(value => value * .25));
+          if (released) vibrateOnTouch(event);
+        },
+      });
+      grid.addEventListener('keydown', event => {
+        const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+        if (!move) return;
+        event.preventDefault();
+        place(cell[0] + move[0], cell[1] + move[1]);
+      });
+      position.set(position.value);
+    }
+
+    /* ---------- Radial Menu: actions fan out along an arc ---------- */
+    {
+      const main = $('.radial-main');
+      const group = $('.radial-items');
+      const buttons = $$('button', group);
+      buttons.forEach((button, index) => {
+        const angle = (200 + index * 46.7) * Math.PI / 180;
+        button.style.setProperty('--dx', Math.cos(angle) * 66 + 'px');
+        button.style.setProperty('--dy', Math.sin(angle) * 66 + 20 + 'px');
+        button.addEventListener('click', () => toggle(false));
+      });
+      function toggle(open) {
+        main.setAttribute('aria-expanded', String(open));
+        group.toggleAttribute('data-open', open);
+        group.inert = !open;
+        if (open) buttons[0].focus({ preventScroll: true });
+        else main.focus({ preventScroll: true });
+      }
+      main.addEventListener('click', () => toggle(main.getAttribute('aria-expanded') !== 'true'));
+      group.addEventListener('keydown', event => { if (event.key === 'Escape') toggle(false); });
+    }
+
+    /* ---------- Step Track ---------- */
+    {
+      const track = $('.steps-track');
+      const dots = $$('i', track);
+      const [back, next] = $$('.steps-nav button');
+      let step = 2;
+      function set(value) {
+        step = clamp(value, 1, dots.length);
+        track.style.setProperty('--f', ((step - 1) / (dots.length - 1)).toFixed(3));
+        dots.forEach((dot, index) => {
+          dot.toggleAttribute('data-on', index < step);
+          dot.toggleAttribute('data-current', index === step - 1);
+        });
+        track.setAttribute('aria-valuenow', step);
+        track.setAttribute('aria-valuetext', `Step ${step} of ${dots.length}`);
+        back.disabled = step === 1;
+        next.disabled = step === dots.length;
+      }
+      back.addEventListener('click', () => set(step - 1));
+      next.addEventListener('click', () => set(step + 1));
+      set(step);
+    }
+
+    /* ---------- Breath Orb: a four-second inhale, four-second exhale ---------- */
+    {
+      const orb = $('.orb');
+      orb.addEventListener('click', () => {
+        const paused = orb.getAttribute('aria-pressed') !== 'true';
+        orb.setAttribute('aria-pressed', String(paused));
+        orb.setAttribute('aria-label', paused ? 'Resume breathing' : 'Pause breathing');
+      });
+    }
+  </script>
+</body>
+</html>
