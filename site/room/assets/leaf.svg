@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="370" viewBox="0 0 315 370" fill="#936139">
+<defs>
+<g id="blade"><path d="M0 0Q8 -33 66 -53 Q50 -45 37 -29 Q22 -10 0 0Z"/><path d="M-2 2Q15 -23 56 -47" fill="none" stroke="#ecdbc0" stroke-width=".8"/></g>
+<g id="sprig"><use href="#blade" transform="rotate(7)"/><use href="#blade" transform="rotate(42) scale(.75)"/><use href="#blade" transform="rotate(-43) scale(.86)"/><use href="#blade" transform="rotate(-101) scale(.53)"/></g>
+</defs>
+<path d="M316 380Q237 321 200 216Q176 146 108 66M201 219Q200 140 235 81M235 289Q206 245 118 231L54 205M245 310Q253 262 290 218M172 154Q136 124 70 121" fill="none" stroke="#936139" stroke-width="1.6"/>
+<use href="#sprig" transform="translate(109 67) rotate(-56) scale(.74)"/>
+<use href="#blade" transform="translate(136 102) rotate(-61) scale(.7)"/>
+<use href="#sprig" transform="translate(75 122) rotate(-144) scale(.78)"/>
+<use href="#blade" transform="translate(102 124) rotate(-86) scale(.64)"/>
+<use href="#sprig" transform="translate(235 80) rotate(-10) scale(.82)"/>
+<use href="#blade" transform="translate(213 135) rotate(7) scale(.89)"/>
+<use href="#sprig" transform="translate(197 204) rotate(-135) scale(.8)"/>
+<use href="#sprig" transform="translate(60 207) rotate(-118) scale(.7)"/>
+<use href="#blade" transform="translate(125 232) rotate(-156) scale(1.04)"/>
+<use href="#blade" transform="translate(148 238) rotate(189) scale(.81)"/>
+<use href="#sprig" transform="translate(286 223) rotate(-32)"/>
+<use href="#blade" transform="translate(245 313) rotate(-120) scale(.94)"/>
+</svg>

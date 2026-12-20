@@ -1,0 +1,92 @@
+[
+  {
+    "id": "P008",
+    "title": "回望",
+    "alt": "竹篮和青蓝纱线下，身着浅色衣裙的女孩回望镜头",
+    "ratio": 0.666667,
+    "series": "花神 · 贵州阿哈湖",
+    "link": "works/index.html?series=huashan#portrait",
+    "size": "1600 × 2400 px",
+    "note": "青蓝的流苏在眼前垂下。她回过头来，光刚好落在侧脸。"
+  },
+  {
+    "id": "P039",
+    "title": "檐下河湾",
+    "alt": "深色屋檐和红灯之间，碧绿的河面绕过树林",
+    "ratio": 1.5,
+    "series": "风光",
+    "link": "works/index.html#landscape",
+    "size": "2400 × 1600 px",
+    "note": "从檐下向外看，屋檐压低了视线，红灯笼把目光引向河湾。"
+  },
+  {
+    "id": "P028",
+    "title": "叶后侧脸",
+    "alt": "深色头发旁，橙色秋叶掠过女孩的侧脸",
+    "ratio": 1.352993,
+    "series": "日常人像",
+    "link": "works/index.html?series=daily#portrait",
+    "size": "2400 × 1774 px",
+    "note": "一片橙色的叶子挨近鼻尖，背后的树影和远处的路都虚了。"
+  },
+  {
+    "id": "P042",
+    "title": "水边白鸽",
+    "alt": "白鸽停在水边的金属台面上",
+    "ratio": 1.5,
+    "series": "风光",
+    "link": "works/index.html#landscape",
+    "size": "2400 × 1600 px",
+    "note": "把颜色留在画面之外。水上的暗纹衬出白鸽细软的羽毛。"
+  },
+  {
+    "id": "P048",
+    "title": "一叶浮水",
+    "alt": "水面上的浅色落叶，下方隐约可见锦鲤与树影",
+    "ratio": 1.5,
+    "series": "风光",
+    "link": "works/index.html#landscape",
+    "size": "2400 × 1600 px",
+    "note": "一片浅色的叶子停在水面上。树的倒影还在晃，鱼从下面游过。"
+  },
+  {
+    "id": "P024",
+    "title": "灯下伸手",
+    "alt": "暖色灯笼和木柱前，盛装女孩朝镜头伸手",
+    "ratio": 0.666667,
+    "series": "花神 · 贵州阿哈湖",
+    "link": "works/index.html?series=huashan#portrait",
+    "size": "1600 × 2400 px",
+    "note": "灯笼亮起来，伸向镜头的手先走进了光里。"
+  },
+  {
+    "id": "P049",
+    "title": "金色树冠",
+    "alt": "阳光穿过层叠的金色树叶，细枝间露出一片红叶",
+    "ratio": 1.5,
+    "series": "风光",
+    "link": "works/index.html#landscape",
+    "size": "2400 × 1600 px",
+    "note": "焦点落在枝头的一片叶子上，周围的秋天化成了金色的光斑。"
+  },
+  {
+    "id": "P035",
+    "title": "桥与天空",
+    "alt": "蓝天和树梢之间，一座桥斜穿画面",
+    "ratio": 0.666667,
+    "series": "风光",
+    "link": "works/index.html#landscape",
+    "size": "1600 × 2400 px",
+    "note": "桥面斜着穿过天空。树梢和路灯之间，留下一整片蓝。"
+  },
+  {
+    "id": "P026",
+    "title": "城市背影",
+    "alt": "浅色树干和街道之间，长发女孩背向镜头",
+    "ratio": 1.5,
+    "series": "日常人像",
+    "link": "works/index.html?series=daily#portrait",
+    "size": "2400 × 1600 px",
+    "note": "沿着她的背影望过去，白色的树干把街道分成了明暗两边。"
+  }
+]

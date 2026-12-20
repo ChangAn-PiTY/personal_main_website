@@ -1,0 +1,348 @@
+/* Optical cover */
+.home .mast {
+  position: fixed;
+  inset: 0 0 auto;
+}
+.home:not(.on-paper) .mast {
+  background: transparent;
+  backdrop-filter: none;
+  border-color: transparent;
+}
+.home:not(.on-paper) .mast::after {
+  opacity: 0;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: calc(var(--header) + 16px) var(--gutter) 100px;
+  background:
+    radial-gradient(ellipse at 77% 68%, #fff1e780, transparent 42%),
+    radial-gradient(ellipse at 68% 27%, #d8e3ebba, transparent 51%),
+    linear-gradient(117deg, #fbfbf9 4%, #f2f3f3 59%, #f2f2ef);
+}
+.dot-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-copy a {
+  pointer-events: auto;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #494f54;
+  letter-spacing: 0.26em;
+  font: 500 12px/1 var(--mono);
+}
+.hero-kicker i {
+  background: radial-gradient(circle, #b7522e 1.6px, transparent 1.9px) 0 0 / 7px 7px;
+  width: 35px;
+  height: 14px;
+}
+.home-name {
+  display: flex;
+  font-size: clamp(70px, min(9.72vw, 16svh), 155px);
+  font-weight: 300;
+  letter-spacing: 0.036em;
+  line-height: 1.25;
+  margin: clamp(21px, 3.2svh, 44px) 0 clamp(18px, 3svh, 36px) -0.051em;
+  color: #1c2024;
+}
+.home-name span {
+  display: block;
+}
+.manifesto {
+  font: 400 clamp(17px, 1.5vw, 25px)/1.7 var(--serif);
+  letter-spacing: 0.07em;
+  color: #394043;
+}
+.explore {
+  margin-top: clamp(38px, 6svh, 76px);
+  min-height: 54px;
+  padding-inline: 26px;
+  gap: 28px;
+}
+.explore svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sculpture {
+  position: relative;
+  display: block;
+  justify-self: center;
+  width: min(46vw, 70svh, 770px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.sculpture:active {
+  cursor: grabbing;
+}
+.sculpture::before {
+  content: "";
+  position: absolute;
+  bottom: 1%;
+  left: 8%;
+  width: 84%;
+  height: 11%;
+  background: radial-gradient(ellipse, #525d6d44, #72849217 40%, transparent 69%);
+  filter: blur(7px);
+  pointer-events: none;
+}
+.glass {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  pointer-events: none;
+}
+.sculpture:disabled {
+  cursor: default;
+}
+.sculpture:disabled .glass {
+  background: url("assets/glass-rest.webp") center/contain no-repeat;
+}
+.sculpture:disabled + .hero-foot #glass-guide {
+  visibility: hidden;
+}
+.hero-foot {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(28px, 5.2svh, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #53585c;
+  font-size: 12px;
+  letter-spacing: 0.055em;
+}
+#glass-guide {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: inherit;
+}
+#glass-guide {
+  margin-left: auto;
+  gap: 18px;
+}
+#glass-guide i {
+  width: 42px;
+  height: 1px;
+  background: #898d90;
+}
+.form-count {
+  font: 12px var(--mono);
+  letter-spacing: 0.1em;
+}
+.touch-hint {
+  display: none;
+}
+@media (hover: none) {
+  .touch-hint {
+    display: inline;
+  }
+  .mouse-hint {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    text-align: center;
+    gap: clamp(12px, 3svh, 42px);
+    padding: calc(var(--header) + 18px) var(--gutter) 92px;
+  }
+  .hero-copy {
+    grid-row: 2;
+  }
+  .hero-kicker,
+  .home-name {
+    justify-content: center;
+  }
+  .hero-kicker {
+    font-size: 10px;
+    gap: 10px;
+    letter-spacing: 0.2em;
+  }
+  .hero-kicker i {
+    width: 21px;
+  }
+  .home-name {
+    font-size: min(16.9vw, 9.4svh);
+    margin: 12px 0;
+  }
+  .manifesto {
+    font-size: clamp(15px, 3.8vw, 20px);
+    letter-spacing: 0.03em;
+  }
+  .explore {
+    min-height: 46px;
+    margin-top: clamp(20px, 3.5svh, 36px);
+    gap: 20px;
+  }
+  .sculpture {
+    width: min(86vw, 42svh);
+    grid-row: 1;
+  }
+  .hero-foot {
+    bottom: 16px;
+  }
+  #glass-guide {
+    gap: 10px;
+  }
+  #glass-guide i {
+    width: 23px;
+  }
+}
+/* On tall phones the timeline lane needs room from the hero sculpture as
+   well. Keep the sculpture centred inside the remaining lane. */
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 1000px) {
+  .has-timeline .sculpture {
+    max-width: calc(100vw - 2 * var(--gutter) - 48px);
+    margin-right: 48px;
+  }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .hero {
+    padding-block: calc(var(--header) + 8px) 76px;
+    gap: 12px;
+  }
+  .hero-kicker {
+    display: none;
+  }
+  .sculpture {
+    width: 37svh;
+  }
+  .home-name {
+    margin-top: 0;
+  }
+  .hero-foot {
+    bottom: 8px;
+  }
+}
+@media (max-width: 365px) {
+  .form-count,
+  #glass-guide i {
+    display: none;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .hero {
+    padding-block: 80px 64px;
+    min-height: 100svh;
+  }
+  .sculpture {
+    width: min(42vw, 60svh);
+  }
+  .home-name {
+    margin-block: 12px;
+    font-size: min(10vw, 15svh);
+  }
+  .hero-kicker {
+    font-size: 10px;
+  }
+  .manifesto {
+    font-size: 14px;
+  }
+  .hero-foot {
+    bottom: 5px;
+  }
+  .explore {
+    margin-top: 18px;
+    min-height: 42px;
+  }
+}
+@media (orientation: landscape) and (max-width: 680px) {
+  .hero {
+    grid-template-columns: 60% 40%;
+  }
+  .sculpture {
+    width: min(38vw, 58svh);
+  }
+  .home-name {
+    font-size: min(11vw, 15svh);
+  }
+  .hero-kicker {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 365px) {
+  .hero {
+    padding-block: 70px 54px;
+  }
+  .hero-kicker {
+    display: none;
+  }
+  .home-name {
+    margin-block: 0 8px;
+  }
+  .explore {
+    margin-top: 14px;
+  }
+  .sculpture {
+    width: min(38vw, 54svh);
+  }
+}
+@media (max-width: 760px) {
+  .nav {
+    left: 46%;
+  }
+}
+@media (max-width: 365px) {
+  .nav a {
+    width: 40px;
+  }
+  .nav-cta {
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mark,
+  .nav-cta span,
+  .explore svg {
+    transition: transform 0.54s var(--ease);
+  }
+  .identity:hover .mark {
+    transform: rotate(60deg);
+  }
+  .nav-cta:hover span {
+    transform: translate(3px, -3px);
+  }
+  .explore:hover svg {
+    transform: translateY(4px);
+  }
+  .glass {
+    transition: scale 0.38s var(--return);
+  }
+  .sculpture:active .glass {
+    scale: 0.94;
+    transition-duration: 80ms;
+  }
+}

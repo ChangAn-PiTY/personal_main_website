@@ -1,0 +1,375 @@
+/* The small diamond is reserved for objects that respond in place. */
+#objects {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.28s;
+}
+#objects[inert],
+.dragging #objects {
+  opacity: 0;
+}
+#objects[inert] *,
+.dragging #objects * {
+  pointer-events: none;
+}
+#points {
+  z-index: 2;
+}
+#guide {
+  z-index: 2;
+}
+#objects .object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  border-radius: 46%;
+}
+#catObject svg {
+  position: absolute;
+  right: 0;
+  top: 0;
+  opacity: 0;
+  fill: #ffbb98;
+  stroke: #fff2de;
+  filter: drop-shadow(0 3px 6px #7a281866);
+  pointer-events: none;
+}
+#tunerObject .callout {
+  bottom: 100%;
+  top: auto;
+}
+#tunerObject .gem {
+  opacity: 0.82;
+  scale: 1;
+}
+.object .gem {
+  width: 8px;
+  height: 8px;
+  rotate: 45deg;
+  border: 1.5px solid #fffce6;
+  background: #894320ab;
+  box-shadow:
+    0 0 12px 2px #ffca70bb,
+    inset 0 0 4px #fffd;
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 0.25s,
+    scale 0.48s var(--ease),
+    rotate 0.55s var(--ease);
+}
+.discovering .object .gem,
+.object:is(:hover, :focus-visible) .gem {
+  opacity: 1;
+  scale: 1.12;
+  rotate: 135deg;
+}
+.discovering .gem {
+  animation: glimmer 2.1s infinite alternate;
+}
+@keyframes glimmer {
+  from {
+    box-shadow:
+      0 0 5px #ffb12b,
+      0 0 0 4px #ffdf931c;
+  }
+  to {
+    box-shadow:
+      0 0 14px 3px #ffcf89,
+      0 0 0 7px #ffdf9321;
+  }
+}
+.object:active .gem {
+  scale: 0.74;
+  rotate: 235deg;
+}
+.callout,
+#channel,
+#notice {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 9px 15px;
+  color: var(--cream);
+  font: 400 13px/1.4 var(--ui);
+  letter-spacing: 0.1em;
+  border-radius: 32px;
+  background: #25150bd1;
+  border: 1px solid #fff5dc57;
+  box-shadow:
+    0 3px 20px #3819032e,
+    inset 0 1px #fff1;
+  backdrop-filter: blur(13px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.24s,
+    translate 0.35s var(--ease),
+    scale 0.35s var(--ease);
+}
+.callout {
+  bottom: calc(100% + 3px);
+  left: 50%;
+  translate: -50% 6px;
+  scale: 0.95;
+}
+.under .callout {
+  bottom: auto;
+  top: 100%;
+}
+#tvObject .callout {
+  left: auto;
+  right: 8%;
+  translate: 0 6px;
+}
+.object:is(:hover, :focus-visible) {
+  z-index: 3;
+}
+.object:is(:hover, :focus-visible) .callout {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+}
+#tvObject:is(:hover, :focus-visible) .callout {
+  translate: 0 0;
+}
+#channel {
+  z-index: 4;
+  gap: 12px;
+  padding: 10px 16px;
+  translate: 0 12px;
+  background: #131c2bd9;
+}
+#channel .onAir {
+  font: 500 11px/1.4 monospace;
+  color: #baf1ef;
+  letter-spacing: 0.08em;
+}
+#channel .onAir:before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin: 0 7px 2px 0;
+  background: #affff7;
+  box-shadow: 0 0 9px #73dfee;
+}
+#channel.on {
+  pointer-events: auto;
+  opacity: 1;
+  translate: 0 0;
+}
+#channel.on:hover {
+  translate: 0 -4px;
+  scale: 1.04;
+}
+#channel.on:active {
+  scale: 0.94;
+}
+#notice {
+  position: fixed;
+  bottom: calc(var(--top) + 63px);
+  left: 50%;
+  translate: -50% 10px;
+  z-index: 6;
+}
+#notice.show {
+  opacity: 1;
+  translate: -50% 0;
+}
+#discover {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 5px #3d1608;
+}
+#discover:before {
+  content: '';
+  width: 1px;
+  height: 12px;
+  background: #fff6;
+  margin-right: 8px;
+}
+#discover svg {
+  transition:
+    rotate 0.55s var(--ease),
+    scale 0.35s var(--ease);
+}
+#discover:hover svg,
+#discover[aria-pressed='true'] svg {
+  rotate: 90deg;
+  scale: 1.19;
+}
+#discover:active svg {
+  scale: 0.72;
+}
+#discover[aria-pressed='true'] {
+  color: #ffe9b6;
+}
+body:not(.ready, .rendered) :is(#mode, #discover) {
+  display: none;
+}
+/* Preserve the refractive surface when the pointer returns from the toolbar. */
+.tools button.icon > .liquid-skin {
+  will-change: transform;
+  contain: strict;
+}
+#mode svg {
+  position: absolute;
+  transition:
+    rotate 0.8s var(--ease),
+    opacity 0.42s,
+    scale 0.6s var(--ease);
+}
+#mode .sun,
+#mode[aria-pressed='true'] .moon {
+  opacity: 0;
+  scale: 0.3;
+  rotate: -115deg;
+}
+#mode[aria-pressed='true'] .sun {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+}
+.music-key .note,
+.play-mark,
+.pause-mark {
+  transform-origin: center;
+  transition:
+    opacity 0.2s,
+    transform 0.4s var(--ease);
+}
+.pause-mark {
+  stroke-width: 3.1;
+}
+[aria-pressed='true'] :is(.note, .play-mark),
+[aria-pressed='false'] .pause-mark {
+  opacity: 0;
+  transform: scale(0.38) rotate(-35deg);
+}
+.music-key .elapsed:not(.symbols) {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  rotate: -90deg;
+  scale: 1 !important;
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--remaining, 1);
+  stroke: #ffdb90;
+  stroke-width: 1.65;
+  opacity: 0.9;
+}
+#albumMusic .elapsed {
+  stroke: #a45221;
+}
+#music[aria-pressed='true'] > .liquid-skin {
+  background-color: #9b512dbb;
+  box-shadow:
+    inset 0 0 0 1px #ffd6918c,
+    inset 0 0 13px #ffc88170,
+    0 2px 22px #ffa54150;
+}
+.speaker-key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 3vw, 48px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #572f25d6, #2b1612e8);
+  color: #ffdfaa;
+  border: 1px solid #f8d293ae;
+  box-shadow:
+    0 1px 8px #1b080858,
+    inset 0 0 10px #ffdaa32e;
+  transition:
+    scale 0.35s var(--ease),
+    background-color 0.35s,
+    box-shadow 0.45s;
+}
+.speaker-key .play-mark {
+  fill: currentColor;
+}
+#speakerObject[aria-pressed='true'] .speaker-key {
+  color: #502719;
+  background: linear-gradient(135deg, #ffefbd, #ffbb6b);
+  box-shadow: 0 0 17px #ffba6a91;
+}
+#speakerObject:is(:hover, :focus-visible) .speaker-key {
+  scale: 1.11;
+}
+#speakerObject:active .speaker-key {
+  scale: 0.91;
+}
+#speakerObject .callout {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+#mode[aria-busy='true']:after,
+.music-key[aria-busy='true']:after,
+#speakerObject[aria-busy='true'] .speaker-key:after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 2px solid transparent;
+  border-top-color: #ffe6b5;
+  border-radius: 50%;
+  animation: turn 1s linear infinite;
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+#sound .mute {
+  stroke-dasharray: 28;
+  transition: stroke-dashoffset 0.35s;
+  filter: drop-shadow(0 1px #3b1c15);
+}
+#sound[aria-pressed='true'] .mute {
+  stroke-dashoffset: 28;
+}
+#sound[aria-pressed='true'] svg path:first-child {
+  transform-origin: center;
+  animation: signal 0.86s ease-in-out alternate infinite;
+}
+@keyframes signal {
+  from {
+    scale: 1 0.56;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+.moonlit :is(#notice, .callout) {
+  background: #17203edb;
+}
+.moonlit .gem {
+  background: #e4bd80;
+}
+.moonlit nav[data-liquid='track'] {
+  background: #181a36a6;
+}
+@media (prefers-reduced-motion: reduce) {
+  #objects *,
+  #sound svg path,
+  #discover svg,
+  #mode svg,
+  #notice {
+    animation: none !important;
+    transition: none !important;
+  }
+}

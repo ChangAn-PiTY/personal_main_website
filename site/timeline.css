@@ -1,0 +1,296 @@
+/* R3 reading timeline. It shares one section state with the top/library/About
+   directories; this file only owns the right-hand visual and its hit area. */
+.chapter-rail.timeline {
+  --rail-width: 44px;
+  --node-height: 40px;
+  --track-line: rgb(118 132 124 / 0.48);
+  --track-progress: #b7522e;
+  position: fixed;
+  top: 50%;
+  right: calc(var(--scrollbar-width, 0px) + max(18px, env(safe-area-inset-right, 0px)));
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--rail-width);
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  visibility: visible;
+  opacity: 0.86;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.chapter-rail.timeline:empty {
+  display: none;
+}
+
+/* Before the timeline script attaches node state, never flash every label. */
+.chapter-rail.timeline b {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home:not(.on-paper) .chapter-rail.timeline {
+  opacity: 0.5;
+}
+
+.chapter-rail.timeline:hover,
+.chapter-rail.timeline:focus-within,
+.chapter-rail.timeline[data-preview] {
+  opacity: 1;
+}
+
+.timeline-track {
+  position: absolute;
+  left: 50%;
+  z-index: 0;
+  width: 1px;
+  height: 0;
+  transform: translateX(-50%);
+  overflow: hidden;
+  background: var(--track-line);
+  pointer-events: none;
+}
+
+.timeline-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  min-height: 0;
+  height: calc(var(--read-progress, 0) * 100%);
+  background: var(--track-progress);
+  opacity: 0.58;
+  transform-origin: top;
+}
+
+.timeline-glass {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: 17px;
+  height: 26px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0.48;
+  background:
+    radial-gradient(ellipse 55% 84% at 34% 22%, rgb(255 255 255 / 0.9), transparent 66%),
+    linear-gradient(150deg, #ffffffa6, #dfeaef66 45%, #f4f8f92e 68%, #fff8);
+  -webkit-backdrop-filter: blur(7px) saturate(140%);
+  backdrop-filter: var(--lens, blur(7px)) saturate(140%);
+  box-shadow:
+    0 4px 13px -4px #293b5044,
+    0 1px 2px #253a541f,
+    inset 0 1px 1px 1px #ffffffe8,
+    inset 0 -1px 2px #ffffffd1,
+    inset 1px -3px 4px -2px #778b9f66;
+  transform: translate3d(-50%, 0, 0);
+  transition: opacity 220ms ease;
+}
+
+.timeline-glass::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: linear-gradient(94deg, #ffffff9c, transparent 38%, #ffffff36 70%, #ffffffa8);
+  opacity: 0.7;
+}
+
+.chapter-rail.timeline[data-preview] .timeline-glass {
+  opacity: 0.96;
+}
+
+.timeline-node {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--node-height);
+  border-radius: 999px;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-user-drag: none;
+}
+
+.timeline-node .timeline-dot {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(82 94 87 / 0.46);
+  box-shadow: 0 0 0 2px rgb(246 245 240 / 0.48);
+  transform: scale(1);
+  transition:
+    transform 180ms var(--return),
+    background-color 200ms,
+    box-shadow 200ms;
+}
+
+.timeline-node[aria-current] .timeline-dot {
+  width: 5px;
+  height: 5px;
+  background: #b7522e;
+  box-shadow: 0 0 0 3px rgb(183 82 46 / 0.16);
+  transform: none;
+}
+
+.timeline-node.is-pressed .timeline-dot,
+.timeline-node:active .timeline-dot {
+  transform: scale(1.45);
+  box-shadow: 0 0 0 4px rgb(183 82 46 / 0.16);
+}
+
+.timeline-node > b {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  z-index: 3;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f8f6ef;
+  font: 500 13px/1.2 var(--serif);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition:
+    opacity 180ms ease,
+    transform 260ms var(--ease);
+}
+
+/* The outgoing vertical name must yield before its neighbour fades in. */
+.timeline:has(.is-labelled) .timeline-node:not(.is-labelled) > b {
+  transition: none;
+}
+
+.timeline-node.is-labelled > b {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.timeline-node:focus-visible {
+  outline: none;
+}
+
+.timeline-node:focus-visible::after {
+  position: absolute;
+  inset: 5px;
+  border-radius: 999px;
+  outline: 2px solid #bd783d;
+  outline-offset: 2px;
+  content: "";
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .timeline-node:hover .timeline-dot {
+    background: rgb(63 77 68 / 0.68);
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-rail.timeline {
+    --rail-width: 40px;
+    --node-height: 36px;
+    right: calc(var(--scrollbar-width, 0px) + max(20px, env(safe-area-inset-right, 0px)));
+    opacity: 0.8;
+  }
+
+  .home:not(.on-paper) .chapter-rail.timeline {
+    opacity: 0.42;
+  }
+
+  .timeline-glass {
+    width: 15px;
+    height: 23px;
+  }
+
+  .timeline-node > b {
+    right: calc(100% + 6px);
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .has-timeline .wrap {
+    margin-right: calc(var(--gutter) + 72px);
+  }
+}
+
+@media (max-width: 900px) {
+  /* The candidate label gets its own narrow lane. On phones and tablets it
+     reads vertically, which avoids covering the reading column. */
+  .timeline-node > b {
+    right: calc(100% + 6px);
+    padding: 8px 4px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .has-timeline .wrap {
+    margin-right: max(var(--gutter), 110px);
+  }
+}
+
+@media (min-width: 901px) {
+  .has-timeline .wrap {
+    margin-right: max(var(--gutter), 161px);
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .chapter-rail.timeline {
+    --node-height: 32px;
+  }
+
+  .timeline-node > b {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-rail.timeline {
+    transition: opacity 220ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-rail.timeline,
+  .timeline-node > b,
+  .timeline-node .timeline-dot,
+  .timeline-glass {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .timeline-track,
+  .timeline-progress {
+    background: ButtonText;
+  }
+
+  .timeline-node[aria-current] .timeline-dot {
+    background: Highlight;
+  }
+
+  .timeline-glass {
+    display: none;
+  }
+
+  .timeline-node > b {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+}

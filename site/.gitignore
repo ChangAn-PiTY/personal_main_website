@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+private/
+backups/
+*-项目.json
+设计任务.json
+

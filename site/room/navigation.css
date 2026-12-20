@@ -1,0 +1,118 @@
+/* Shared R2 navigation. Visual treatment comes from the approved liquid preview,
+   while spacing and responsive behaviour stay compatible with the existing site. */
+.mast {
+  height: var(--header);
+  justify-content: space-between;
+  padding-inline: var(--gutter);
+  z-index: 5;
+}
+
+.nav {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 0;
+  padding: 5px;
+  border-radius: 40px;
+  background: #edf0f1aa;
+}
+
+.nav a {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: clamp(60px, 5.2vw, 90px);
+  min-height: 39px;
+  padding: 0;
+  border-radius: 32px;
+  color: var(--secondary);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+
+/* The old text underline competed with the true current-page marker. */
+.nav a::after {
+  display: none;
+}
+
+.nav a:hover,
+.nav a[aria-current] {
+  color: #111517;
+  font-weight: 500;
+}
+
+.nav a[aria-current]::before {
+  position: absolute;
+  content: "";
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #b7522e;
+  transform: translateX(-50%);
+}
+
+.nav-cta {
+  min-height: 43px;
+  padding: 0 21px;
+  gap: 12px;
+  border-radius: 999px;
+  background: #22272a;
+  color: #fff;
+}
+
+.nav-cta span {
+  font-size: 17px;
+}
+
+.home:not(.on-paper) .mast {
+  color: var(--ink);
+}
+
+.home:not(.on-paper) .mast::after {
+  opacity: 0;
+}
+
+@media (max-width: 760px) {
+  .mast {
+    padding-inline: var(--gutter);
+  }
+
+  .nav {
+    left: 46%;
+    padding: 4px;
+  }
+
+  .nav a {
+    width: clamp(43px, 12vw, 60px);
+    min-height: 35px;
+    font-size: 13px;
+  }
+
+  .nav-cta {
+    min-height: 36px;
+    padding: 0 11px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .nav-cta span {
+    display: none;
+  }
+
+  .identity span {
+    display: none;
+  }
+}
+
+@media (max-width: 365px) {
+  .nav a {
+    width: 40px;
+  }
+
+  .nav-cta {
+    padding-inline: 8px;
+  }
+}

@@ -1,0 +1,396 @@
+/* The split print is anchored to the two outer edges, including on wide monitors. */
+#threshold {
+  display: none;
+}
+html[data-arrival] #threshold {
+  --grain:
+    repeating-linear-gradient(
+      90deg,
+      #0d04021f 0 1px,
+      transparent 1px 3px,
+      #e991500d 3px 6px,
+      transparent 6px 10px
+    ),
+    linear-gradient(90deg, #150b09, #442417 18%, #2e160e 46%, #55311c 80%, #27120d);
+  --rail: clamp(13px, 1.16vw, 38px);
+  --beam: clamp(9px, 1.34vh, 23px);
+  position: fixed;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  z-index: 30;
+  color: #fff4d3;
+  isolation: isolate;
+  touch-action: none;
+}
+.doors,
+.door,
+.painting,
+.painting:after,
+.door:before,
+.door:after {
+  position: absolute;
+  inset: 0;
+}
+.doors {
+  pointer-events: none;
+  transform-origin: 50% 52%;
+  will-change: transform;
+}
+.door {
+  width: 50%;
+  overflow: hidden;
+  background: #c59a69;
+  box-shadow:
+    0 0 4vh #2c12099c,
+    0 0 0.4vh #2d1008;
+  will-change: transform;
+}
+.left-door {
+  right: auto;
+}
+.right-door {
+  left: auto;
+}
+.painting {
+  width: 100vw;
+  background: #ecc993 center / cover no-repeat;
+}
+/* Choose one print even while the compact layout stylesheet is still in flight. */
+@media (orientation: landscape) {
+  .painting {
+    background-image: url(assets/autumn.webp);
+  }
+}
+@media (orientation: portrait) {
+  .painting {
+    background-image: url(assets/phone/autumn.webp);
+  }
+}
+.right-door .painting {
+  left: auto;
+}
+.painting:after {
+  content: '';
+  background:
+    radial-gradient(ellipse 63% 65% at 58% 40%, transparent 50%, #571f0c20 81%, #23090655 100%),
+    linear-gradient(108deg, #4f1b0b1c, transparent 29%, #ffedb010 61%, #ffebb834 65%, transparent 80%),
+    linear-gradient(0deg, #100906c9, transparent 17%, transparent 80%, #4524154a 93%, #220e0bba);
+}
+.door:before,
+.door:after {
+  content: '';
+  width: var(--rail);
+  z-index: 1;
+  background: var(--grain);
+  border-inline: 1px solid #1e0d09;
+  box-shadow:
+    inset 1px 0 #ad7444,
+    inset -1px 0 #8c532f,
+    inset 4px 0 4px #19090766,
+    0 0 15px #2e1008a3,
+    0 0 2px #1d0c04;
+}
+.door:after {
+  left: auto;
+}
+.left-door:after,
+.right-door:before {
+  width: calc(var(--rail) * 0.75);
+}
+.inscription {
+  position: absolute;
+  top: 17%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  left: 38%;
+  transform: translateX(-50%);
+  color: #432211;
+  writing-mode: vertical-rl;
+  font:
+    normal clamp(36px, 6.35vh, 114px) / 1.13 'STKaiti',
+    'KaiTi',
+    'Kaiti SC',
+    var(--song);
+  letter-spacing: 0.11em;
+  white-space: nowrap;
+}
+.inscription small {
+  margin: 0.38em 0.7em 0 0;
+  font: 400 0.247em/1.4 var(--song);
+  letter-spacing: 0.24em;
+}
+.inscription b {
+  position: absolute;
+  right: -0.04em;
+  top: 102%;
+  padding: 0.18em 0.08em 0.12em;
+  border: 1px solid #9e301a;
+  border-radius: 2px;
+  color: #ffe29f;
+  background: #a7321a;
+  box-shadow: inset 0 0 0 1px #fad48d;
+  font: 400 0.245em/1.2 var(--song);
+  letter-spacing: 0.03em;
+}
+.pull {
+  position: absolute;
+  top: 56%;
+  width: clamp(34px, 4.85vh, 90px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: conic-gradient(from 174deg, #e7b470, #633c21 28%, #271006, #78451f, #f2c886);
+  border: 1px solid #26160c;
+  box-shadow:
+    0 1px 1px 1px #fae6a885,
+    0 -1px 3px #351706aa,
+    3px 6px 9px #421d0b73;
+}
+.left-door .pull {
+  right: 3.3vw;
+}
+.right-door .pull {
+  left: 3.3vw;
+}
+.pull:before,
+.pull:after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+}
+.pull:before {
+  inset: 4%;
+  background:
+    repeating-conic-gradient(#3b2018 0 2deg, transparent 2deg 9deg),
+    radial-gradient(#100807 52%, #945429 55%, #30180d 58%, #1c0d08);
+}
+.pull:after {
+  inset: 15%;
+  background: radial-gradient(ellipse at 50% 108%, #975323, #4b2b1b 25%, #1b0e09 65%, #0e0705);
+  box-shadow:
+    0 0 0 1px #b7804a,
+    inset 0 0.7vh 0.6vh #0c0605;
+}
+.lintel,
+.sill {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7.6vh;
+  border-bottom: var(--beam) solid #351b12;
+  background: #e3bb83 url(assets/kumiko.svg) center bottom / auto 6.2vh repeat-x;
+  box-shadow:
+    0 1px #a16840,
+    0 3px 2px #2c120b99,
+    0 1.6vh 2vh #3d180a61,
+    inset 0 -0.6vh 1vh #37140698,
+    inset 0 1.2vh 1.6vh #160804d9;
+}
+.lintel:after,
+.sill:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--beam));
+  height: var(--beam);
+  background: linear-gradient(#1c0e0a, #71442a 18%, #462412 35%, #341911 80%, #24100c);
+}
+.sill {
+  inset: auto 0 0;
+  height: var(--beam);
+  background: none;
+  box-shadow:
+    0 -0.17vh 0.15vh #2c100b,
+    0 -0.8vh 2vh #30180dc9;
+}
+.slit {
+  position: absolute;
+  inset: 7.6vh auto var(--beam) 50%;
+  width: 1px;
+  background: #ffeab0;
+  box-shadow:
+    0 0 6px 1px #ffde85,
+    0 0 1vw 0.22vw #ffae3ca1;
+  animation: breathe-light 3s ease-in-out infinite;
+}
+@keyframes breathe-light {
+  50% {
+    opacity: 0.55;
+  }
+}
+.maple {
+  position: absolute;
+  top: 27%;
+  left: 14%;
+  z-index: 1;
+  width: clamp(18px, 1.8vw, 50px);
+  aspect-ratio: 1;
+  background: linear-gradient(83deg, #952c0e, #ce4215 53%, #e59b32);
+  clip-path: polygon(
+    50% 1%,
+    58% 38%,
+    76% 16%,
+    69% 47%,
+    98% 33%,
+    80% 63%,
+    96% 68%,
+    57% 74%,
+    53% 100%,
+    49% 100%,
+    48% 74%,
+    6% 78%,
+    23% 62%,
+    0 37%,
+    32% 48%,
+    26% 15%,
+    42% 36%
+  );
+  animation: maple-fall 7.8s linear infinite;
+  opacity: 0;
+}
+.left-door .maple:last-child {
+  left: 6%;
+  top: 34%;
+  animation-delay: -3.6s;
+  width: 1.16vw;
+}
+.right-door .maple {
+  left: 94%;
+  animation-delay: -1.5s;
+  width: 1.5vw;
+}
+.right-door .maple:last-child {
+  left: 90%;
+  top: 30%;
+  animation-delay: -4.2s;
+  width: 0.92vw;
+}
+@keyframes maple-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(-25deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(-6vw, 9vh, 0) rotate(60deg) rotateX(63deg);
+  }
+  48% {
+    opacity: 1;
+    transform: translate3d(-0.8vw, 25vh, 0) rotate(128deg) rotateX(164deg);
+  }
+  74% {
+    transform: translate3d(-8vw, 43vh, 0) rotate(227deg) rotateX(260deg);
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-4vw, 63vh, 0) rotate(370deg) rotateX(340deg);
+  }
+}
+.arrival-controls,
+.arrival-label,
+#skip {
+  display: flex;
+  align-items: center;
+}
+.arrival-controls {
+  position: absolute;
+  bottom: 4.5vh;
+  left: var(--guide);
+  right: var(--guide);
+  justify-content: space-between;
+  text-shadow: 0 2px 5px #200d06;
+  font-size: clamp(13px, 0.91vw, 18px);
+  letter-spacing: 0.15em;
+}
+.arrival-label {
+  gap: 1.3em;
+}
+#percent {
+  font:
+    400 1.06em/1 'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+#progress {
+  width: 9vw;
+  background: #ffe9bb54;
+  height: 2px;
+}
+#progress i {
+  display: block;
+  background: #ffd38f;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.14s var(--ease);
+  box-shadow: 0 0 6px #ffac3a;
+}
+#skip {
+  padding: 12px 8px;
+  gap: 1em;
+  transition:
+    color 0.24s,
+    transform 0.32s var(--ease);
+  text-shadow: inherit;
+}
+#skip svg {
+  transition: transform 0.42s var(--ease);
+  width: 1.36em;
+  height: 1.36em;
+}
+#skip:is(:hover, :focus-visible) {
+  color: #ffcd79;
+}
+#skip:is(:hover, :focus-visible) svg {
+  transform: translateX(0.45em);
+}
+#skip:active {
+  transform: scale(0.91);
+}
+/* Warm the transom and refractive navigation while the opaque doors cover them.
+   First compositing during the slide otherwise interrupts the reveal on a cold GPU. */
+html[data-arrival] .lintel {
+  will-change: transform;
+}
+html[data-arrival] .arrival-controls {
+  will-change: opacity;
+}
+html[data-arrival] :is(header, #intro, #points, #objects) {
+  will-change: opacity, translate;
+  translate: 0 12px;
+  opacity: var(--reveal, 0.008) !important;
+  transition: none !important;
+}
+html[data-arrival] .rendered #scene {
+  opacity: 1;
+  transition: none;
+}
+html[data-arrival] :is(#guide, #status) {
+  opacity: 0 !important;
+  transition: none !important;
+}
+html[data-arrival='opening'] :is(header, #intro, #points, #objects) {
+  translate: 0 var(--settle, 12px);
+}
+body:not(.ready, .rendered) :is(.dragHint, #centerView) {
+  display: none;
+}
+@media (min-aspect-ratio: 2/1) {
+  .painting {
+    background-position: 50% 40%;
+  }
+  .inscription {
+    left: 37%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maple,
+  .slit {
+    animation: none;
+  }
+}

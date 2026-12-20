@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 130">
+ <defs>
+  <pattern id="grain" width="2" height="3" patternUnits="userSpaceOnUse"><path stroke="#f6dda7" stroke-opacity=".15" d="M0 1h2"/></pattern>
+  <clipPath id="frame"><path d="M101 11h94v104h-94z"/></clipPath>
+ </defs>
+ <g transform="rotate(3 148 63)">
+ <path fill="#fff9e6" stroke="#fff9e6" stroke-dasharray="2 4" stroke-width="5" d="M94 5h108v116H94z"/>
+ <g clip-path="url(#frame)">
+ <path fill="#edc781" d="M101 11h94v104h-94z"/>
+ <circle cx="158" cy="48" r="21" fill="#ca5536"/>
+ <path fill="#af8355" d="M91 54q32-17 63 12l45-20v64H91z"/>
+ <path fill="#527365" d="M93 60q25-11 54 7l26-10 37 18v46H90z"/>
+ <path fill="#244c45" d="M98 74q35 7 53-4 24-10 51-5v53H97z"/>
+ <path fill="#f4cf8a" d="M96 86h95l-37 6 19 3-56 13 16-13-21-3 48-3z"/>
+ <g stroke="#fceab6" stroke-width="1.3"><path d="M117 83V61m26 22V61m25 22V61m18 22V61M107 74h90M107 77h90"/><path stroke-width=".8" d="M117 64q13 17 26 0 12 17 25 0 8 12 18 0"/></g>
+ <path fill="url(#grain)" d="M101 11h94v104h-94z"/>
+ <path stroke="#364939" fill="none" d="M110 31q6-1 9 4 2-5 8-6m4-4q4-1 6 3 2-3 6-3"/>
+ </g></g>
+ <g transform="rotate(-18 66 73)" fill="none" stroke="#934731" opacity=".86"><circle cx="61" cy="73" r="37" stroke-width="2"/><circle cx="61" cy="73" r="33"/><path d="M26 64h70M26 82h70M37 50q24-17 47 0M40 94q21 16 42 0"/><path stroke-width="1.4" d="M97 65q9 4 18 0t19 0m-37 5q9 4 18 0t19 0m-37 5q9 4 18 0t19 0m-37 5q9 4 18 0t19 0"/>
+ <g text-anchor="middle" fill="#934731" stroke="none"><text x="61" y="60" font-family="SimSun,serif" font-size="13">南 京</text><text x="61" y="77" font-family="Georgia,serif" font-size="11">NANJING</text><text x="61" y="94" font-size="9">✦</text></g></g>
+</svg>

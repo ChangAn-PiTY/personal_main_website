@@ -1,0 +1,523 @@
+/* A double page spread. The mount always fits the complete watermarked frame. */
+#gallery {
+  --ink: #362b24;
+  --rust: #a4462f;
+  --quiet: #735d4e;
+  --spine: 32%;
+  z-index: 2;
+  isolation: isolate;
+  color-scheme: light;
+  color: var(--ink);
+  overflow: hidden;
+  transform-origin: 0 0;
+  background: #f2ebdf;
+  box-shadow: 0 25px 60px #1d0e0a84;
+}
+#paper {
+  background:
+    url('assets/paper-grain.webp'),
+    linear-gradient(
+      90deg,
+      transparent 27%,
+      #5f391010 30.9%,
+      #4c2e1025 31.91%,
+      #fffa 32.05%,
+      #59310718 32.33%,
+      transparent 37%
+    ),
+    radial-gradient(ellipse at 46% 2%, #fffdf8aa, transparent 76%),
+    linear-gradient(105deg, #eee5d5, #f2e9db 32%, #eee5d8 32%, #f9f3e9 77%, #ede5d8);
+}
+#paper::before {
+  position: absolute;
+  content: '';
+  inset: 0 68% 0 0;
+  background: url('assets/leaf.svg') no-repeat 113% 103% / min(65%, 40vh) auto;
+  opacity: 0.145;
+  mix-blend-mode: multiply;
+}
+#paper::after {
+  content: '';
+  position: absolute;
+  width: 32%;
+  height: 26%;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  background: repeating-linear-gradient(
+    154deg,
+    transparent 0 18%,
+    #ae7b4624 18.3% 21%,
+    transparent 21.3% 28%
+  );
+  mask-image: linear-gradient(220deg, #000, transparent 75%);
+  filter: blur(5px);
+}
+.caption,
+.arrows {
+  position: absolute;
+  left: calc(var(--guide) * 1.55);
+  z-index: 1;
+}
+.caption {
+  top: 46.5%;
+  translate: 0 -50%;
+  width: 22.6vw;
+}
+.count,
+.arrows,
+.zoom,
+#film,
+#detailsToggle,
+#collectionLink {
+  display: flex;
+  align-items: center;
+}
+.count {
+  gap: 12px;
+  font:
+    italic 1rem Georgia,
+    serif;
+  letter-spacing: 0.05em;
+  color: var(--quiet);
+}
+#number {
+  color: var(--rust);
+  font-size: 1.68em;
+}
+.count i {
+  height: 1px;
+  width: 37px;
+  background: currentColor;
+  opacity: 0.55;
+}
+.count b {
+  font: 400 12px var(--ui);
+  letter-spacing: 0.22em;
+  margin-left: 8px;
+}
+.caption h2 {
+  font: 500 clamp(36px, min(4.6vw, 8.1vh), 108px) / 1.22 var(--song);
+  letter-spacing: 0.07em;
+  margin: clamp(13px, 3.65vh, 50px) 0 1.5vh;
+  white-space: nowrap;
+}
+#series {
+  font: 400 clamp(14px, 0.97vw, 20px) / 1.8 var(--song);
+  letter-spacing: 0.15em;
+  color: var(--rust);
+}
+#observation {
+  max-width: 17em;
+  font-size: clamp(14px, 1.05vw, 20px);
+  line-height: 2.02;
+  letter-spacing: 0.07em;
+  color: var(--quiet);
+  margin: clamp(14px, 3.5vh, 51px) 0 1.7vh;
+  text-wrap: pretty;
+}
+#detailsToggle,
+#collectionLink,
+#fold {
+  gap: 12px;
+  font-size: clamp(13px, 0.93vw, 17px);
+  letter-spacing: 0.09em;
+  transition:
+    color 0.24s,
+    translate 0.35s;
+}
+#detailsToggle {
+  padding: 10px 0;
+}
+#detailsToggle span {
+  display: block;
+  position: relative;
+  width: 12px;
+  height: 1px;
+  background: currentColor;
+}
+#detailsToggle span::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  inset: 0;
+  rotate: 90deg;
+  transition: rotate 0.42s var(--ease);
+}
+#detailsToggle[aria-expanded='true'] span::after {
+  rotate: 0deg;
+}
+#detailsToggle:is(:focus-visible, :hover),
+#fold:hover,
+#collectionLink:hover {
+  color: var(--rust);
+  translate: 2px;
+}
+#detailsToggle:active,
+#collectionLink:active,
+#fold:active {
+  translate: 0 1px;
+}
+#printInfo {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.48s var(--ease),
+    opacity 0.35s;
+}
+#printInfo[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+#printInfo > div {
+  overflow: hidden;
+  max-width: 18em;
+}
+#printInfo dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  font-size: clamp(12px, 0.89vw, 16px);
+  gap: 10px 18px;
+  letter-spacing: 0.06em;
+  color: var(--quiet);
+  padding-top: 12px;
+  border-top: 1px solid #835b383d;
+}
+#printInfo dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+#collectionLink {
+  display: inline-flex;
+  color: var(--rust);
+  margin: 3px 0 8px;
+  outline-offset: -2px;
+}
+#collectionLink span,
+.catalogue span,
+.launch span {
+  transition: translate 0.35s var(--ease);
+}
+:is(#collectionLink, .catalogue, .launch):hover span {
+  translate: 3px -3px;
+}
+.collect {
+  gap: 23px;
+  color: var(--ink);
+}
+#mount {
+  position: absolute;
+  inset: 12.45% 0 16.1% var(--spine);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.edgeLabel {
+  position: absolute;
+  right: 2.25vw;
+  top: 50%;
+  translate: 0 -50%;
+  writing-mode: vertical-rl;
+  font:
+    500 clamp(9px, 0.625vw, 13px) 'Segoe UI',
+    sans-serif;
+  color: var(--quiet);
+  letter-spacing: 0.22em;
+}
+#art {
+  position: relative;
+  --ratio: 0.666667;
+  width: min(57.6vw, calc(70vh * var(--ratio)));
+  height: min(70vh, calc(57.6vw / var(--ratio)));
+  display: block;
+  cursor: zoom-in;
+  perspective: 1250px;
+  transition:
+    width 0.46s var(--ease),
+    height 0.46s var(--ease);
+}
+#print,
+.lastPrint {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  background: #fffcf6;
+  box-shadow:
+    0 1px 2px #5e412739,
+    0 9px 23px -12px #502c206b,
+    0 24px 45px -23px #4a291c60;
+  border: clamp(8px, 0.84vw, 20px) solid #fffcf6;
+  transition: scale 0.57s var(--ease);
+}
+.lastPrint {
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+#art:is(:hover, :focus-visible) #print {
+  scale: 1.012;
+}
+#art:active #print {
+  scale: 0.989;
+}
+#art[aria-busy='true']::after,
+#magnify[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 22px;
+  height: 22px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid #805e3c35;
+  border-top-color: #b15732;
+  opacity: 0;
+  animation:
+    turn 0.7s linear infinite,
+    appear 0.2s 0.22s forwards;
+}
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+.zoom {
+  position: absolute;
+  gap: 7px;
+  padding: 10px 17px;
+  left: 50%;
+  bottom: 8%;
+  translate: -50% 6px;
+  background: #1d170e82;
+  color: #fff;
+  border-radius: 30px;
+  border: 1px solid #fffc;
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    opacity 0.24s,
+    translate 0.38s var(--ease);
+}
+.zoom svg:not(.symbols) {
+  width: 16px;
+  height: 16px;
+}
+#art:is(:hover, :focus-visible) .zoom {
+  opacity: 1;
+  translate: -50% 0;
+}
+.arrows,
+#film {
+  bottom: var(--top);
+  gap: clamp(7px, 0.75vw, 17px);
+  height: clamp(46px, 5.7vh, 88px);
+}
+#film {
+  position: absolute;
+  left: 66%;
+  translate: -50% 0;
+}
+#film button {
+  position: relative;
+  width: clamp(30px, 3.25vw, 74px);
+  height: 100%;
+  padding: 3px;
+  background: #fffaf3;
+  box-shadow: 0 3px 5px #4e260f20;
+  opacity: 0.71;
+  transition:
+    translate 0.36s var(--ease),
+    scale 0.3s,
+    opacity 0.24s,
+    box-shadow 0.36s;
+}
+#film img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#film button:is(:hover, :focus-visible) {
+  translate: 0 -7px;
+  opacity: 1;
+  scale: 1.1;
+}
+#film button[aria-current] {
+  translate: 0 -5px;
+  opacity: 1;
+  box-shadow: 0 6px 10px -4px #38221455;
+}
+#film button:active {
+  scale: 0.96;
+}
+#film button::after {
+  position: absolute;
+  content: '';
+  left: 5px;
+  right: 5px;
+  bottom: -8px;
+  height: 2px;
+  background: var(--rust);
+  scale: 0 1;
+  transition: scale 0.45s var(--ease);
+}
+#film button[aria-current]::after {
+  scale: 1 1;
+}
+.message {
+  position: absolute;
+  left: var(--guide);
+  bottom: 14%;
+  font-size: 13px;
+  color: var(--rust);
+}
+#viewer {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  background: #120e0bf5;
+  backdrop-filter: blur(21px);
+  overflow: hidden;
+  color: var(--cream);
+}
+#viewer::backdrop {
+  background: #0d0b081b;
+}
+.sheet {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+#magnify {
+  position: relative;
+  display: block;
+  will-change: transform;
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+}
+#magnify img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  box-shadow: 0 14px 60px #0005;
+  pointer-events: none;
+}
+#viewer.zoomed #magnify {
+  cursor: grab;
+}
+#viewer.zoomed #magnify.panning {
+  cursor: grabbing;
+}
+.dialog-close,
+.enlargement {
+  position: absolute;
+  top: 24px;
+}
+.dialog-close {
+  right: var(--guide);
+}
+.enlargement {
+  left: var(--guide);
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  letter-spacing: 0.12em;
+  color: #fffbf2;
+  height: 46px;
+  text-shadow: 0 2px 10px #20190e;
+}
+.enlargement strong {
+  font: 400 21px var(--song);
+}
+.enlargement span {
+  font: italic 15px Georgia;
+  color: #ede3d6;
+}
+.dialog-controls,
+.largeMessage {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  translate: -50% 0;
+}
+.dialog-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #17120bbf;
+  backdrop-filter: blur(16px);
+  border-radius: 32px;
+  padding: 4px;
+  border: 1px solid #ffeece22;
+}
+.dialog-controls button:not(.icon) {
+  min-width: 32px;
+  border-radius: 50%;
+  padding: 6px;
+  font: 21px/1.2 var(--ui);
+  transition:
+    background 0.25s,
+    scale 0.25s;
+}
+.dialog-controls button:enabled:not(.icon):hover {
+  background: #ffffff20;
+  scale: 1.06;
+}
+.dialog-controls button:enabled:not(.icon):active {
+  scale: 0.92;
+}
+.dialog-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.dialog-controls button#scale {
+  width: 66px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 16px;
+}
+.largeMessage {
+  bottom: 85px;
+  font-size: 13px;
+  text-shadow: 0 1px 6px #000;
+}
+.largeMessage:not(:empty) {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #20170ed6;
+}
+@media (max-height: 680px) {
+  .caption {
+    top: 47%;
+  }
+  .caption h2 {
+    margin: 10px 0;
+  }
+  #observation {
+    margin: 10px 0;
+    line-height: 1.68;
+  }
+  #mount {
+    inset-block: 15% 18%;
+  }
+  #art {
+    width: min(57vw, calc(65vh * var(--ratio)));
+    height: min(65vh, calc(57vw / var(--ratio)));
+  }
+}

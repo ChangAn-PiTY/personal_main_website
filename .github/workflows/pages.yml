@@ -27,19 +27,16 @@ jobs:
         with:
           enablement: true
 
-      - name: Unpack static portfolio
+      - name: Check published site
         run: |
-          mkdir -p _site
-          unzip -q qiuyuchangan-site.zip -d _site
-          if [ -d "_site/qiuyuchangan-site" ]; then
-            cp -a _site/qiuyuchangan-site/. _site/
-            rm -rf _site/qiuyuchangan-site
-          fi
-          test -f _site/index.html
+          test -s site/index.html
+          test -s site/room/assets/room.glb
+          test -s site/room/assets/phone/room.glb
+          test -s site/room/assets/love-and-work.mp3
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: site
 
       - id: deployment
         uses: actions/deploy-pages@v4

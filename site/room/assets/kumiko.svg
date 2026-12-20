@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="68" viewBox="0 0 204 68">
+<defs>
+ <pattern id="asa" width="68" height="68" patternUnits="userSpaceOnUse">
+ <g stroke="#61321b" fill="none" stroke-width="1.8">
+ <path d="M0 0h68v68H0zM34 0v68M0 34h68M0 0l68 68M0 68L68 0M0 34 34 0l34 34-34 34Z"/>
+ <path d="M0 0l34 14 34-14-14 34 14 34-34-14L0 68l14-34Z"/>
+ </g>
+ </pattern>
+</defs>
+<path fill="url(#asa)" d="M0 0h204v68H0z"/>
+<path stroke="#291208" stroke-width="7" d="M0 0v68M204 0v68"/>
+</svg>

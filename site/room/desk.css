@@ -1,0 +1,502 @@
+/* A two-tab folder lifted from the desk. Other room panels stay compact. */
+#sheet[data-kind='projects'] .veil {
+  background: radial-gradient(ellipse at 65% 50%, #3c201319, #200f0566);
+  backdrop-filter: blur(4px) saturate(0.96);
+}
+#sheet[data-kind='projects'] #details {
+  --stock: #f6eedf;
+  inset: clamp(142px, 20.6vh, 292px) 0 clamp(27px, 6.5vh, 116px);
+  margin: auto;
+  width: min(81vw, 148vh, 1590px);
+  height: min(72vh, 45vw, 875px);
+  min-height: 410px;
+  border-radius: 5px 13px 12px 8px;
+  padding: 0;
+  overflow: visible;
+  background: url('assets/paper-grain.webp'), linear-gradient(100deg, #fdf7eb, var(--stock) 41%, #ede1cc);
+  box-shadow:
+    0 2px 0 #a88658,
+    1px 5px 0 -1px #e9dbc3,
+    4px 10px 0 -2px #bda27f,
+    0 26px 72px -14px #291209ae;
+}
+#sheet[data-kind='projects'] :is(#sheet-title, #folio) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#sheet[data-kind='projects'] .paper-top {
+  position: absolute;
+  right: 2.5%;
+  top: 4%;
+  z-index: 3;
+}
+#sheet[data-kind='projects'] #closeSheet {
+  height: 38px;
+  width: 38px;
+}
+#details #projects {
+  padding: 0;
+  border: 0;
+  position: relative;
+  height: 100%;
+  --color: #305e67;
+  --tint: #d0e1e0;
+}
+#details #projects[data-page='design'] {
+  --color: #9b4125;
+  --tint: #eed0b2;
+}
+.folder-tabs {
+  display: flex;
+  gap: 1px;
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 0;
+  z-index: 2;
+}
+.folder-tabs button {
+  font-size: clamp(13px, 1vw, 19px);
+  background: #d6c6a8;
+  color: #624a37;
+  padding: 0 2.55em 0 1.55em;
+  clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%);
+  border-radius: 10px 19px 0 0;
+  box-shadow: inset 0 -6px 10px #6a401421;
+  height: clamp(41px, 5.45vh, 61px);
+  transform-origin: bottom;
+  transition:
+    color 0.22s,
+    background 0.36s,
+    scale 0.34s var(--ease);
+}
+.folder-tabs button i {
+  font:
+    italic 1em Georgia,
+    serif;
+  opacity: 0.65;
+  padding-right: 0.84em;
+}
+.folder-tabs button[aria-selected='true'] {
+  background: url('assets/paper-grain.webp'), var(--stock);
+  color: var(--color);
+  box-shadow: none;
+  scale: 1 1.05;
+  z-index: 1;
+}
+.folder-tabs button:first-child[aria-selected='true'] {
+  background-color: #fcf6e9;
+}
+.folder-tabs button[aria-selected='false'] {
+  scale: 1 0.9;
+}
+.folder-tabs button[aria-selected='false']:hover {
+  scale: 1 0.99;
+  background-color: #e5d6bc;
+}
+.folder-tabs button:active {
+  scale: 1 0.86;
+}
+.folder-tabs button:focus-visible {
+  outline-offset: -5px;
+}
+.catalogue {
+  z-index: 2;
+  position: absolute;
+  top: calc(4% + 6px);
+  right: calc(2.5% + 63px);
+  color: #5b4b3c;
+  font: 400 clamp(13px, 0.92vw, 17px) / 26px var(--ui);
+  white-space: nowrap;
+}
+.catalogue:hover {
+  color: var(--color);
+}
+.catalogue span,
+.launch span {
+  display: inline-block;
+  margin-left: 12px;
+}
+.catalogue:active {
+  scale: 0.95;
+}
+.file {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 38% 56%;
+  gap: 6%;
+  padding: 5.9% 6.5% 4.4%;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.file::before {
+  position: absolute;
+  content: '';
+  left: 2%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-inline: 1px solid #a7814a24;
+  box-shadow: -2px 0 4px #fffbef8c;
+}
+.file::after {
+  content: '';
+  position: absolute;
+  right: 5%;
+  top: 14%;
+  width: 49%;
+  height: 78%;
+  z-index: -1;
+  border-radius: 2px;
+  background: url('assets/paper-grain.webp'), #efe6d6;
+  rotate: 3deg;
+  box-shadow: 0 2px 8px #61360926;
+}
+.discipline,
+.launch,
+.spec-top,
+.sampleData,
+.artOptions {
+  display: flex;
+  align-items: center;
+}
+.discipline {
+  gap: 12px;
+  font-size: clamp(12px, 0.87vw, 18px);
+  letter-spacing: 0.14em;
+  color: var(--color);
+}
+.discipline b {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: var(--color);
+  rotate: 45deg;
+}
+.discipline i {
+  width: 23px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.copy h3 {
+  margin: clamp(18px, 3.3vh, 60px) 0 clamp(14px, 2.9vh, 40px);
+  font: 500 clamp(38px, min(4.3vw, 7.35vh), 95px) / 1.21 var(--song);
+  letter-spacing: 0.06em;
+}
+#details .copy p {
+  font: 400 clamp(14px, 1.05vw, 20px) / 1.92 var(--ui);
+  letter-spacing: 0.04em;
+  max-width: 18em;
+  margin: 0 0 clamp(24px, 4.6vh, 64px);
+  text-wrap: pretty;
+}
+.launch {
+  width: fit-content;
+  gap: 10px;
+  padding: 12px 23px;
+  font: 400 clamp(13px, 1vw, 19px) / 1.6 var(--ui);
+  border-radius: 38px;
+  background: var(--color);
+  color: #fffbf3;
+  box-shadow:
+    inset 0 1px #ffffff54,
+    0 6px 15px -6px #34241358;
+  transition:
+    translate 0.34s var(--ease),
+    box-shadow 0.3s,
+    scale 0.32s var(--ease);
+}
+.launch:hover {
+  translate: 0 -3px;
+  box-shadow:
+    inset 0 1px #ffffff54,
+    0 11px 20px -9px #34241379;
+}
+.launch:active {
+  scale: 0.956;
+  translate: 0 0;
+}
+.exhibit {
+  margin: 0;
+  position: relative;
+  padding: 4% 5.3% 3.5%;
+  width: 100%;
+  border-radius: 2px;
+  background: url('assets/paper-grain.webp'), #fffdf6;
+  box-shadow:
+    0 2px 3px #69360212,
+    0 10px 18px -9px #59352044;
+  color: var(--color);
+  font-size: clamp(12px, 0.94vw, 17px);
+  transform-origin: 5% 55%;
+}
+.exhibit::before {
+  position: absolute;
+  content: '';
+  left: 37%;
+  top: -3%;
+  width: 26%;
+  height: 7%;
+  background: repeating-linear-gradient(88deg, #fff4 0 1px, transparent 1px 3px), #d2b5707d;
+  box-shadow: 0 1px #b48a483b;
+  rotate: -4deg;
+  clip-path: polygon(
+    0 2%,
+    100% 0,
+    99% 17%,
+    100% 24%,
+    99% 32%,
+    100% 43%,
+    99% 58%,
+    100% 72%,
+    99% 83%,
+    100% 100%,
+    0 100%,
+    1% 85%,
+    0 75%,
+    1% 58%,
+    0 41%,
+    1% 22%
+  );
+}
+.spec-top {
+  justify-content: space-between;
+  padding: 1% 0 3.6%;
+  letter-spacing: 0.08em;
+}
+.spec-top span:first-child {
+  font-weight: 550;
+  font-size: 1.14em;
+}
+.spec-top span + span {
+  font-size: 0.95em;
+  color: #726555;
+}
+#plot,
+#compare {
+  position: relative;
+  isolation: isolate;
+  user-select: none;
+}
+#plot {
+  aspect-ratio: 550/320;
+}
+#plot svg#curve {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font:
+    16px Georgia,
+    serif;
+  letter-spacing: 0;
+  stroke-width: 1;
+}
+#curve .axes path {
+  stroke: #36677334;
+}
+#curve .axes path:last-of-type {
+  stroke: #365653a8;
+}
+#curve text {
+  fill: #526964;
+  stroke: none;
+}
+#curve .fit {
+  stroke: #2f707b;
+  stroke-width: 2.65;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+#curve .points circle {
+  fill: #fffdf6;
+  stroke-width: 2.7;
+  stroke: #376975;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+#locator {
+  transition: transform 0.17s var(--ease);
+}
+#locator path {
+  stroke: #bf5832;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+#locator circle {
+  fill: #e98766;
+  opacity: 0.46;
+  stroke: none;
+}
+#locator circle:last-child {
+  opacity: 1;
+  fill: #ae4024;
+  stroke: #fff;
+  stroke-width: 2;
+}
+#plot input,
+#compare input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#plot input {
+  left: 10.18%;
+  width: 85.1%;
+  cursor: crosshair;
+}
+:is(#plot, #compare) input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+:is(#plot, #compare) input::-moz-range-thumb {
+  border: 0;
+  width: 1px;
+}
+#plot:has(input:focus-visible),
+#compare:has(input:focus-visible) {
+  outline: 2px solid var(--color);
+  outline-offset: 3px;
+}
+.sampleData {
+  gap: 1em;
+  justify-content: space-between;
+  border-block: 1px solid #4e7a772b;
+  padding: 1.9% 0;
+  letter-spacing: 0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.sampleData output {
+  display: inline-block;
+  color: #a13f20;
+  font-weight: 600;
+}
+.experiment figcaption {
+  color: #7d7064;
+  text-align: center;
+  font-size: 0.96em;
+  padding-top: 2.5%;
+}
+#compare {
+  aspect-ratio: 3/2;
+  overflow: hidden;
+  --split: 50%;
+  background: #eed7bf;
+}
+#compare img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 200%;
+  pointer-events: none;
+}
+#compare .second {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--split));
+}
+#compare .second img {
+  top: -100%;
+}
+.divider {
+  pointer-events: none;
+  opacity: clamp(0, var(--visibility, 1), 1);
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  width: 2px;
+  background: #fffff5;
+  box-shadow: 0 1px 7px #60372555;
+}
+.divider i {
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  translate: -50% -50%;
+  background: #fff7ebea;
+  padding: 0;
+  font: 20px/34px Georgia;
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: pre;
+  color: #693826;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  transition:
+    scale 0.3s var(--ease),
+    opacity 0.25s;
+  box-shadow: 0 2px 12px #431a1436;
+}
+#compare:hover .divider i {
+  scale: 1.18;
+}
+#compare:active .divider i {
+  scale: 0.88;
+}
+.artOptions {
+  gap: 0.6em;
+  justify-content: center;
+  margin-top: 3%;
+}
+.artOptions button {
+  padding: 5px 1.35em;
+  transition:
+    background 0.35s,
+    color 0.27s,
+    scale 0.22s;
+  border-radius: 21px;
+  color: #604b40;
+}
+.artOptions button:hover {
+  color: var(--color);
+  background: #eee5db;
+}
+.artOptions button:active {
+  scale: 0.93;
+}
+.artOptions [aria-pressed='true'] {
+  color: #fff;
+  background: var(--color);
+}
+@media (min-aspect-ratio: 2/1) {
+  #sheet[data-kind='projects'] #details {
+    width: min(142vh, 1590px);
+  }
+  #details .copy p,
+  .launch,
+  .exhibit,
+  .discipline {
+    font-size: clamp(13px, 1.78vh, 19px);
+  }
+}
+@media (max-height: 700px) {
+  #sheet[data-kind='projects'] #details {
+    inset: 127px 0 20px;
+    min-height: 350px;
+    width: min(81vw, 141vh);
+  }
+  .file {
+    padding-block: 6% 3%;
+  }
+  .copy h3 {
+    font-size: 6.5vh;
+  }
+  .exhibit {
+    font-size: 12px;
+  }
+  .launch {
+    padding-block: 9px;
+  }
+}

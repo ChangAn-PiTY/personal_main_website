@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN" data-feel="bold">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#36211a" />
+    <title>秋予长安 · 摄影、剪辑与 Vibe Coding</title>
+    <meta name="description" content="走进秋予长安的房间，翻看摄影作品、剪辑与个人项目，了解合作服务和联系方式。" />
+    <noscript><meta http-equiv="refresh" content="0;url=classic.html"></noscript>
+    <link rel="icon" href="assets/favicon.svg" />
+    <script>
+      const phoneQuery =
+        '(max-width: 1023px), (orientation: portrait), (max-height: 540px) and (pointer: coarse)';
+      const layout = matchMedia(phoneQuery);
+      const setLayout = () => document.documentElement.toggleAttribute('data-compact', layout.matches);
+      setLayout();
+      layout.addEventListener('change', setLayout);
+      if (layout.matches) document.documentElement.dataset.lightweight = '';
+      if (
+        (!location.hash || location.hash === '#room' || location.hash === '#hero') &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        document.documentElement.dataset.arrival = 'waiting';
+        const print = document.createElement('link');
+        print.rel = 'preload';
+        print.as = 'image';
+        print.href =
+          matchMedia('(orientation: portrait)').matches ? 'room/assets/phone/autumn.webp' : 'room/assets/autumn.webp';
+        document.head.append(print);
+      }
+    </script>
+    <link rel="stylesheet" href="room/entrance.css" />
+
+    <link rel="stylesheet" href="liquid.css" />
+    <link rel="stylesheet" href="room/room.css" />
+    <link rel="stylesheet" href="room/journey.css" />
+    <link rel="stylesheet" href="room/atmosphere.css" />
+    <link rel="stylesheet" href="room/album.css" />
+    <link rel="stylesheet" href="room/desk.css" />
+    <link rel="stylesheet" href="room/chapters.css" />
+    <link rel="stylesheet" href="room/correspondence.css" />
+    <link rel="stylesheet" href="room/phone.css" />
+    <script type="importmap">
+      { "imports": { "three": "./room/vendor/three.module.min.js" } }
+    </script>
+    <script type="module" src="room/entrance.js"></script>
+    <script defer src="site-motion.js"></script>
+    <script defer src="room/room-optics.js"></script>
+    <script defer src="liquid.js"></script>
+    <script type="module" src="room/app.js"></script>
+  </head>
+  <body data-place="room" data-time="sunset">
+    <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="music-note" viewBox="0 0 24 24">
+        <path d="M8.5 17V5.8L20 3v11.3M8.5 9.3 20 6.5"/>
+        <ellipse cx="5.5" cy="17.8" rx="3" ry="2.4" transform="rotate(-18 5.5 17.8)" />
+        <ellipse cx="17" cy="15.1" rx="3" ry="2.4" transform="rotate(-18 17 15.1)" />
+      </symbol>
+      <symbol id="aperture" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="18" />
+        <path d="M20 2 9.6 20M35.6 11H14.8M35.6 29 25.2 11M20 38 30.4 20M4.4 29h20.8M4.4 11 14.8 29" />
+      </symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></symbol>
+      <symbol id="contract" viewBox="0 0 24 24">
+        <path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7.2" />
+        <circle cx="12" cy="12" r="1.4" />
+        <path d="M2 12h3m14 0h3M12 2v3m0 14v3" />
+      </symbol>
+      <symbol id="pan" viewBox="0 0 24 24"><path d="M7 8l-4 4 4 4m10-8 4 4-4 4m-14-4h18" /></symbol>
+    </svg>
+    <aside id="threshold" aria-label="进入秋予长安的房间">
+      <div class="doors" aria-hidden="true">
+        <div class="door left-door">
+          <div class="painting">
+            <div class="inscription">
+              <span>秋予长安</span><small>平平淡淡，就是幸福的底色</small><b>秋予</b>
+            </div>
+            <i class="maple"></i><i class="maple"></i>
+          </div>
+          <i class="pull"></i>
+        </div>
+        <div class="door right-door">
+          <div class="painting"><i class="maple"></i><i class="maple"></i></div>
+          <i class="pull"></i>
+        </div>
+        <div class="lintel"></div>
+        <div class="sill"></div>
+        <i class="slit"></i>
+      </div>
+      <div class="arrival-controls">
+        <div class="arrival-label">
+          <span id="preparing">准备房间</span>
+          <div
+            id="progress"
+            role="progressbar"
+            aria-labelledby="preparing"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <i></i>
+          </div>
+          <span id="percent" aria-hidden="true">0%</span>
+        </div>
+        <button id="skip">
+          跳过<svg viewBox="0 0 24 24"><use href="#right" /></svg>
+        </button>
+      </div>
+    </aside>
+    <main>
+      <div id="stage">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="vignette"></div>
+        <div id="intro">
+          <h1>
+            秋予长安<span class="seal" aria-hidden="true">秋<br />予</span>
+          </h1>
+          <p>平平淡淡，就是幸福的底色</p>
+        </div>
+        <div id="points" role="group" aria-label="房间里的五个入口"></div>
+        <div id="objects" inert role="group" aria-label="可以互动的物件">
+          <a id="channel" href="works/index.html#editing" target="_blank" rel="noopener" inert>
+            <span class="onAir">CH 03</span>
+            <span>查看剪辑作品</span><svg><use href="#right" /></svg>
+          </a>
+        </div>
+        <div class="station" inert aria-live="polite">
+          <p class="latin"></p>
+          <h2></h2>
+          <button id="enter" data-liquid="clear">
+            <span></span><svg><use href="#right" /></svg>
+          </button>
+        </div>
+        <div id="guide">
+          <button id="scrollHint"><span class="mouse"></span><span>滚动探索</span></button>
+          <span class="dragHint"
+            ><svg><use href="#pan" /></svg>拖动环顾</span
+          >
+          <button id="discover" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2v6M16 5h6" /></svg
+            ><span>发现互动</span>
+          </button>
+        </div>
+        <div class="return" inert>
+          <button id="prior" class="icon" data-liquid="smoke" aria-label="上一站">
+            <svg class="flip"><use href="#right" /></svg>
+          </button>
+          <button id="back" data-liquid="smoke">返回房间</button>
+          <button id="after" class="icon" data-liquid="smoke" aria-label="下一站">
+            <svg><use href="#right" /></svg>
+          </button>
+        </div>
+        <div id="status" role="status"></div>
+      </div>
+      <section id="gallery" aria-label="摄影作品" inert hidden>
+        <div id="paper">
+          <aside class="caption">
+            <div class="count">
+              <span id="number"></span><i></i><span id="total"></span><b>摄影手记</b>
+            </div>
+            <div id="photoText" aria-live="polite" aria-atomic="true">
+              <h2 id="title"></h2>
+              <p id="series"></p>
+              <p id="observation"></p>
+            </div>
+            <button id="detailsToggle" aria-expanded="false" aria-controls="printInfo">
+              作品信息 <span></span>
+            </button>
+            <div id="printInfo" inert>
+              <div>
+                <dl>
+                  <dt>作品编号</dt>
+                  <dd id="printCode"></dd>
+                  <dt>大图尺寸</dt>
+                  <dd id="printSize"></dd>
+                </dl>
+                <a id="collectionLink" target="_blank" rel="noopener">浏览同系列 <span>↗</span></a>
+              </div>
+            </div>
+          </aside>
+          <div id="mount">
+            <span class="edgeLabel" aria-hidden="true"
+              >QIUYU CHANGAN &nbsp; / &nbsp; SELECTED PHOTOGRAPHS</span
+            >
+            <button id="art" aria-haspopup="dialog" aria-label="查看大图">
+              <img id="print" alt="" draggable="false" />
+              <span class="zoom"
+                ><svg><use href="#expand" /></svg>查看大图</span
+              >
+            </button>
+          </div>
+          <div id="film" role="group" aria-label="选择照片"></div>
+          <div class="arrows">
+            <button id="prev" class="icon" data-liquid="clear" aria-label="上一张">
+              <svg class="flip"><use href="#right" /></svg>
+            </button>
+            <button id="next" class="icon" data-liquid="clear" aria-label="下一张">
+              <svg><use href="#right" /></svg>
+            </button>
+          </div>
+          <p role="status" class="message"></p>
+        </div>
+      </section>
+      <div id="sheet" data-kind="projects" inert hidden>
+        <div class="veil"></div>
+        <section id="details" tabindex="-1" aria-labelledby="sheet-title">
+          <div class="paper-top">
+            <span id="folio" class="latin"></span>
+            <button id="closeSheet" class="icon" data-liquid="clear" aria-label="收起内容">
+              <svg><use href="#close" /></svg>
+            </button>
+          </div>
+          <h2 id="sheet-title"></h2>
+          <article id="projects" hidden aria-label="书桌上的项目">
+            <div class="folder-tabs" role="tablist" aria-label="选择项目">
+              <button id="labTab" role="tab" aria-controls="labFile" aria-selected="true">
+                <i>01</i>物理实验
+              </button>
+              <button
+                id="designTab"
+                role="tab"
+                aria-controls="designFile"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <i>02</i>几何设计
+              </button>
+            </div>
+            <a class="catalogue" href="projects/index.html" target="_blank" rel="noopener"
+              >全部项目 <span>↗</span></a
+            >
+            <section id="labFile" role="tabpanel" aria-labelledby="labTab" class="file">
+              <div class="copy">
+                <div class="discipline"><b></b>数据工具 <i></i> PHYSICS</div>
+                <h3>物理实验<br />工作台</h3>
+                <p>从一列测量读数开始，画出拟合曲线，把实验结果整理成报告。</p>
+                <a
+                  class="launch"
+                  href="https://changan-pity.github.io/physics-lab/"
+                  target="_blank"
+                  rel="noopener"
+                  >打开工作台 <span>↗</span></a
+                >
+              </div>
+              <figure class="exhibit experiment">
+                <div class="spec-top"><span>相位法 · L–n 关系</span><span>示例数据</span></div>
+                <div id="plot">
+                  <svg
+                    id="curve"
+                    viewBox="0 0 550 320"
+                    aria-label="相位法示例数据的序号与测量位置关系，线性拟合"
+                    role="img"
+                  ></svg>
+                  <input
+                    id="measure"
+                    type="range"
+                    min="1"
+                    max="10"
+                    step="1"
+                    value="6"
+                    aria-label="选择测量序号"
+                  />
+                </div>
+                <div class="sampleData">
+                  <div>第 <output id="sampleNo" for="measure">06</output> 次</div>
+                  <div>L = <output id="reading" for="measure">62.93</output> mm</div>
+                  <div>λ = 8.585 mm</div>
+                </div>
+                <figcaption>拖动标尺或按左右方向键，逐次查看读数</figcaption>
+              </figure>
+            </section>
+            <section id="designFile" role="tabpanel" aria-labelledby="designTab" class="file" hidden>
+              <div class="copy">
+                <div class="discipline"><b></b>影像设计 <i></i> POSTER</div>
+                <h3>几何角色<br />元素设计</h3>
+                <p>从一张壁纸到一幅双色海报。用赭色勾出发尾与衣领，纸的本色留给侧脸。</p>
+                <a class="launch" href="artwork.html" target="_blank" rel="noopener"
+                  >查看完整海报 <span>↗</span></a
+                >
+              </div>
+              <figure class="exhibit poster">
+                <div class="spec-top"><span>插画与侧影</span><span>原幅 3 : 4</span></div>
+                <div id="compare">
+                  <img
+                    id="originalHalf"
+                    alt="上半幅，茶色短发上伏着一只黑猫"
+                    draggable="false"
+                    loading="lazy"
+                    src="assets/haibara-study.webp"
+                  />
+                  <div class="second">
+                    <img
+                      alt="下半幅，赭色与纸色勾勒的侧影"
+                      draggable="false"
+                      loading="lazy"
+                      src="assets/haibara-study.webp"
+                    />
+                  </div>
+                  <div class="divider" aria-hidden="true"><i>‹ ›</i></div>
+                  <input
+                    type="range"
+                    id="reveal"
+                    aria-label="插画显示比例"
+                    min="0"
+                    max="100"
+                    value="50"
+                  />
+                </div>
+                <figcaption class="artOptions" role="group" aria-label="对照方式">
+                  <button data-ratio="100">插画</button>
+                  <button data-ratio="50">对照</button>
+                  <button data-ratio="0">侧影</button>
+                </figcaption>
+              </figure>
+            </section>
+          </article>
+          <article id="about" hidden aria-label="秋予长安的个人手记">
+            <div class="spread" id="spread" aria-live="polite" aria-atomic="true"></div>
+            <div class="bookmarks" role="group" aria-label="手记目录"></div>
+            <footer class="leaf-nav">
+              <button id="leafPrev" class="icon" data-liquid="clear" aria-label="上一页">
+                <svg class="flip"><use href="#right" /></svg>
+              </button>
+              <span id="folioCounter"></span
+              ><button id="leafNext" class="icon" data-liquid="clear" aria-label="下一页">
+                <svg><use href="#right" /></svg>
+              </button>
+            </footer>
+          </article>
+          <article id="services" hidden aria-label="合作服务">
+            <div class="tea-heading">
+              <span class="running">04　 /　 SERVICES</span>
+              <h3>合作服务</h3>
+              <svg class="tea-ink" viewBox="0 0 145 82" aria-hidden="true">
+                <path
+                  d="M48 57q-17-31 6-33h52q22 9 5 33M51 23q29-11 55 0M48 33q-28-13-21 2t20 13M116 34q10 1 15-14h8q-4 28-26 32M56 59h53M72 17q-4-11 8-9t6 9M52 29h56M86 65q31-3 44 0M15 70h78M4 50q3 21 19 21t21-21zM6 54q16 4 36 0M15 77h18"
+                />
+                <path class="wisp" d="M14 45C1 33 27 32 13 19M23 44C9 30 41 25 23 9" />
+              </svg>
+            </div>
+            <div class="tea-menu">
+              <details name="offer">
+                <summary>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 8h4l2-3h6l2 3h4v12H3z" />
+                    <circle cx="12" cy="14" r="4" /></svg
+                  ><span>品牌与产品拍摄</span><i aria-hidden="true"></i>
+                </summary>
+                <dl>
+                  <dt>你提供</dt>
+                  <dd>样机、产品与参考方向</dd>
+                  <dt>我交付</dt>
+                  <dd>适合自媒体发布的图片或短片</dd>
+                </dl>
+              </details>
+              <details name="offer">
+                <summary>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21a8 7 0 0 1 16 0" /></svg
+                  ><span>人像约拍</span><i aria-hidden="true"></i>
+                </summary>
+                <dl>
+                  <dt>你提供</dt>
+                  <dd>想拍摄的时间、地点与用途</dd>
+                  <dt>我交付</dt>
+                  <dd>一组经过挑选与基础调色的照片</dd>
+                </dl>
+              </details>
+              <details name="offer">
+                <summary>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M3 9h18M6 9l3-5m3 5l3-5m-5 8v5l5-2.5z" /></svg
+                  ><span>视频剪辑</span><i aria-hidden="true"></i>
+                </summary>
+                <dl>
+                  <dt>你提供</dt>
+                  <dd>原始素材与参考方向</dd>
+                  <dt>我交付</dt>
+                  <dd>一条适合指定平台发布的短片</dd>
+                </dl>
+              </details>
+              <details name="offer">
+                <summary>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M2 9h20M6 6.5h.1M9 6.5h.1M9 12l-3 2.5L9 17m6-5 3 2.5-3 2.5" /></svg
+                  ><span>工具与网页开发</span><i aria-hidden="true"></i>
+                </summary>
+                <dl>
+                  <dt>你提供</dt>
+                  <dd>要解决的问题、使用场景与已有数据</dd>
+                  <dt>我交付</dt>
+                  <dd>一个能运行、能继续迭代的小工具或页面</dd>
+                </dl>
+              </details>
+            </div>
+            <footer class="tea-footer">
+              <a id="inquire" href="#contact"
+                ><span>联系我</span><svg><use href="#right" /></svg></a
+              ><small>微信或邮件沟通</small>
+            </footer>
+          </article>
+          <article id="contact" hidden aria-label="联系我">
+            <div class="airmail"></div>
+            <span class="running">05　 /　 CONTACT</span>
+            <h3>有想法，<br />直接来聊。</h3>
+            <div class="postmark" aria-hidden="true"></div>
+            <div class="contact-topic">
+              <span id="intent"></span><button id="returnOffer" hidden>返回服务</button>
+            </div>
+            <dl class="channels">
+              <div>
+                <dt>微信</dt>
+                <dd id="wechat">PiTY006914</dd>
+                <dd>
+                  <button
+                    type="button"
+                    id="copy"
+                    class="copy-action"
+                    data-liquid="clear"
+                    data-source="wechat"
+                    aria-label="复制微信号"
+                  >
+                    <svg class="copy-sign" viewBox="0 0 24 24" aria-hidden="true">
+                      <g>
+                        <rect x="8" y="8" width="12" height="13" rx="2" />
+                        <path d="M5 16H4V4h11v1" />
+                      </g>
+                      <path class="tick" d="M4 12l5 5 11-12" pathLength="1" /></svg
+                    ><span class="copy-label"><span>复制微信号</span><span>已复制</span></span>
+                  </button>
+                </dd>
+              </div>
+              <div>
+                <dt>邮箱</dt>
+                <dd><a id="email" href="mailto:pityforwork@gmail.com">pityforwork@gmail.com</a></dd>
+                <dd>
+                  <button
+                    type="button"
+                    id="copyEmail"
+                    class="copy-action"
+                    data-liquid="clear"
+                    data-source="email"
+                    aria-label="复制邮箱"
+                  >
+                    <svg class="copy-sign" viewBox="0 0 24 24" aria-hidden="true">
+                      <g>
+                        <rect x="8" y="8" width="12" height="13" rx="2" />
+                        <path d="M5 16H4V4h11v1" />
+                      </g>
+                      <path class="tick" d="M4 12l5 5 11-12" pathLength="1" /></svg
+                    ><span class="copy-label"><span>复制邮箱</span><span>已复制</span></span>
+                  </button>
+                </dd>
+              </div>
+            </dl>
+            <footer class="letter-footer">
+              <a id="compose" href="mailto:pityforwork@gmail.com"
+                ><span>写邮件</span
+                ><svg viewBox="0 0 24 24"><path d="M3 10 21 3l-6 18-4-8-8-3ZM11 13 21 3" /></svg></a
+              ><small>添加微信请备注来意</small>
+            </footer>
+            <p class="copy-result" role="status" aria-live="polite"></p>
+          </article>
+        </section>
+      </div>
+      <header>
+        <a href="#room" class="logo" aria-label="秋予长安，返回房间"
+          ><svg><use href="#aperture" /></svg><span class="latin">QIUYU CHANGAN</span></a
+        >
+        <div class="tools">
+          <nav data-liquid="track" aria-label="主导航">
+            <button id="roomTab" data-go="room" aria-current="page">房间</button>
+            <button id="photoTab" data-go="gallery">摄影</button>
+            <button data-go="projects">项目</button>
+            <button data-go="about">关于</button>
+            <button data-go="services">服务</button>
+            <button data-go="contact">联系</button>
+          </nav>
+          <button
+            id="mode"
+            class="icon"
+            data-liquid="smoke"
+            aria-label="切换至夜晚"
+            aria-pressed="false"
+            title="切换至夜晚"
+          >
+            <svg class="moon" viewBox="0 0 24 24">
+              <path d="M20.6 14.5a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z" />
+              <path d="M16 3v5M13.5 5.5h5" />
+            </svg>
+            <svg class="sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4.3" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </svg>
+          </button>
+          <button
+            id="sound"
+            class="icon"
+            data-liquid="smoke"
+            aria-pressed="false"
+            aria-label="开启环境音"
+            title="开启环境音"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 9v6" />
+              <path class="mute" d="M3 3L21 21" />
+            </svg>
+          </button>
+          <button id="music" class="icon music-key" data-liquid="smoke" aria-label="播放音乐 · Love and Work" aria-pressed="false" title="播放音乐 · Love and Work">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="#music-note" class="note"/>
+              <path class="pause-mark" d="M9 6v12M15 6v12" />
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 48 48" class="elapsed"><circle cx="24" cy="24" r="22" pathLength="1"/></svg>
+          </button>
+          <button
+            class="icon"
+            id="centerView"
+            data-liquid="smoke"
+            aria-label="视角回正"
+            title="视角回正 (R)"
+          >
+            <svg><use href="#reset" /></svg>
+          </button>
+          <button
+            id="tilt"
+            class="icon"
+            data-liquid="smoke"
+            aria-pressed="false"
+            aria-label="开启重力感应"
+            title="开启重力感应"
+          >
+            <svg viewBox="0 0 24 24">
+              <rect x="7" y="4" width="10" height="16" rx="2" transform="rotate(24 12 12)" />
+              <path d="M4 4Q1 7 2 12M20 20q3-3 2-8M10 16l1 .5" />
+            </svg>
+          </button>
+          <button class="icon" id="full" data-liquid="smoke" aria-label="进入全屏" title="进入全屏">
+            <svg><use href="#expand" /></svg>
+          </button>
+        </div>
+        <div class="collect">
+          <button id="albumMusic" class="icon music-key" data-liquid="clear" aria-label="播放音乐 · Love and Work" aria-pressed="false" title="播放音乐 · Love and Work">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <use href="#music-note" class="note"/>
+              <path class="pause-mark" d="M9 6v12M15 6v12" />
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 48 48" class="elapsed"><circle cx="24" cy="24" r="22" pathLength="1"/></svg>
+          </button>
+          <button id="fold" title="回到画架">收起影集</button>
+          <button id="exit" data-liquid="clear">
+            <svg class="flip"><use href="#right" /></svg>返回房间
+          </button>
+        </div>
+      </header>
+    </main>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <dialog aria-label="摄影大图" id="viewer">
+      <div class="sheet">
+        <button id="magnify" aria-label="放大照片"><img alt="" draggable="false" /></button>
+      </div>
+      <div class="dialog-close">
+        <button data-liquid="smoke" class="icon" aria-label="关闭大图">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="enlargement" aria-live="polite" aria-atomic="true">
+        <strong id="photoName"></strong><span id="photoIndex"></span>
+      </div>
+      <div class="dialog-controls" role="group" aria-label="查看大图">
+        <button data-liquid="smoke" class="icon" id="largePrev" aria-label="上一张">
+          <svg class="flip"><use href="#right" /></svg>
+        </button>
+        <button id="smaller" aria-label="缩小">−</button>
+        <button id="scale" aria-label="适应窗口" title="适应窗口 (0)">100%</button>
+        <button id="bigger" aria-label="放大">+</button>
+        <button data-liquid="smoke" class="icon" id="largeNext" aria-label="下一张">
+          <svg><use href="#right" /></svg>
+        </button>
+      </div>
+      <p class="largeMessage" role="status"></p>
+    </dialog>
+  <script type="application/json" id="featured-photos">
+{
+  "widths": [
+    333,
+    344,
+    355,
+    367,
+    379,
+    390,
+    403,
+    417,
+    431,
+    446,
+    461,
+    477,
+    493,
+    510,
+    527,
+    545,
+    564,
+    583,
+    603,
+    624,
+    645,
+    667,
+    690,
+    714,
+    739,
+    764,
+    786
+  ],
+  "photos": [
+    {
+      "id": "P008",
+      "title": "回望",
+      "alt": "竹篮和青蓝纱线下，身着浅色衣裙的女孩回望镜头",
+      "ratio": 0.666667,
+      "series": "花神 · 贵州阿哈湖",
+      "link": "works/index.html?series=huashan#portrait"
+    },
+    {
+      "id": "P039",
+      "title": "檐下河湾",
+      "alt": "深色屋檐和红灯之间，碧绿的河面绕过树林",
+      "ratio": 1.5,
+      "series": "风光",
+      "link": "works/index.html#landscape"
+    },
+    {
+      "id": "P028",
+      "title": "叶后侧脸",
+      "alt": "深色头发旁，橙色秋叶掠过女孩的侧脸",
+      "ratio": 1.352993,
+      "series": "日常人像",
+      "link": "works/index.html?series=daily#portrait"
+    },
+    {
+      "id": "P042",
+      "title": "水边白鸽",
+      "alt": "白鸽停在水边的金属台面上",
+      "ratio": 1.5,
+      "series": "风光",
+      "link": "works/index.html#landscape"
+    },
+    {
+      "id": "P048",
+      "title": "一叶浮水",
+      "alt": "水面上的浅色落叶，下方隐约可见锦鲤与树影",
+      "ratio": 1.5,
+      "series": "风光",
+      "link": "works/index.html#landscape"
+    },
+    {
+      "id": "P024",
+      "title": "灯下伸手",
+      "alt": "暖色灯笼和木柱前，盛装女孩朝镜头伸手",
+      "ratio": 0.666667,
+      "series": "花神 · 贵州阿哈湖",
+      "link": "works/index.html?series=huashan#portrait"
+    },
+    {
+      "id": "P049",
+      "title": "金色树冠",
+      "alt": "阳光穿过层叠的金色树叶，细枝间露出一片红叶",
+      "ratio": 1.5,
+      "series": "风光",
+      "link": "works/index.html#landscape"
+    },
+    {
+      "id": "P035",
+      "title": "桥与天空",
+      "alt": "蓝天和树梢之间，一座桥斜穿画面",
+      "ratio": 0.666667,
+      "series": "风光",
+      "link": "works/index.html#landscape"
+    },
+    {
+      "id": "P026",
+      "title": "城市背影",
+      "alt": "浅色树干和街道之间，长发女孩背向镜头",
+      "ratio": 1.5,
+      "series": "日常人像",
+      "link": "works/index.html?series=daily#portrait"
+    }
+  ]
+}
+          </script>
+  </body>
+</html>

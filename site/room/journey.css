@@ -1,0 +1,328 @@
+/* Spatial navigation */
+:root {
+  --panel-paper: #f7f0e6;
+  --quiet: #795f4e;
+}
+#scene {
+  touch-action: none;
+  cursor: grab;
+}
+body.aim #scene {
+  cursor: pointer;
+}
+body.dragging #scene {
+  cursor: grabbing;
+}
+body.dragging {
+  user-select: none;
+}
+body.dragging #points,
+body.dragging #guide {
+  pointer-events: none;
+}
+#points {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.pin {
+  pointer-events: auto;
+  width: 46px;
+  height: 46px;
+  will-change: transform;
+}
+.pin:focus-visible,
+.pin.aiming {
+  z-index: 1;
+}
+.pin .pulse {
+  width: 9px;
+  height: 9px;
+  box-shadow:
+    0 0 2px 1px #58331a44,
+    0 0 12px 3px #ffc46ccc;
+}
+.pin .pulse:before,
+.pin .pulse:after {
+  inset: -8px;
+  animation-delay: var(--delay);
+  box-shadow:
+    0 0 5px #46170655,
+    inset 0 0 5px #5c33182e;
+}
+.pin .pulse:before {
+  background: #78441a15;
+}
+.pin .pulse:after {
+  box-shadow: none;
+}
+.pin .tip {
+  background: #341b0bb0;
+  box-shadow: 0 6px 16px #2915062e;
+  gap: 10px;
+}
+.pin.to-left .tip {
+  left: auto;
+  right: 100%;
+}
+.pin.aiming .tip {
+  pointer-events: auto;
+}
+.pin.aiming .tip:before {
+  content: '';
+  position: absolute;
+  inset: -4px -11px;
+}
+.pin:active .pulse {
+  scale: 0.83;
+}
+#points[inert] .pin {
+  pointer-events: none;
+}
+#points {
+  transition: opacity 0.12s;
+}
+body.dragging #points {
+  visibility: hidden;
+}
+#guide,
+.return,
+.dragHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#guide {
+  gap: 18px;
+  white-space: nowrap;
+  transition:
+    opacity 0.3s,
+    transform 0.36s var(--ease);
+}
+#guide:before {
+  content: '';
+  position: absolute;
+  inset: -14px -75px;
+  z-index: -1;
+  background: radial-gradient(ellipse, #3217077a, transparent 69%);
+  pointer-events: none;
+}
+#guide #scrollHint {
+  padding: 10px 0;
+}
+.dragHint {
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+  text-shadow: 0 1px 5px #3d1608;
+}
+.dragHint:before {
+  content: '';
+  height: 12px;
+  width: 1px;
+  background: #fff6;
+  display: block;
+  margin-right: 8px;
+}
+body:not([data-phase='home']) #guide,
+.off-axis #guide {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+body.off-axis #intro {
+  opacity: 0;
+}
+#intro {
+  transition: opacity 0.3s var(--ease);
+}
+#stage:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #170f08aa, transparent 43%), linear-gradient(0deg, #21100a48, transparent 23%);
+  opacity: 0;
+  transition: opacity 0.52s;
+  z-index: 0;
+}
+[data-phase='near'] #stage:after {
+  opacity: 1;
+}
+.station,
+.return {
+  z-index: 1;
+}
+.station {
+  left: var(--guide);
+  top: 42%;
+  max-width: 29vw;
+}
+.station h2 {
+  font-size: clamp(33px, 2.82vw, 61px);
+  text-shadow: 0 2px 16px #4624096b;
+  margin: 12px 0 28px;
+}
+.station .latin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: 0 1px 8px #2a1208aa;
+  font:
+    500 11px/1.4 'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+.station .latin:before {
+  content: attr(data-number);
+  font-family: Georgia, serif;
+  letter-spacing: 0.1em;
+  border-right: 1px solid #fff8;
+  padding-right: 10px;
+}
+.return {
+  gap: 9px;
+}
+.return button[aria-disabled='true'] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+#centerView {
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--ease);
+}
+#centerView svg:not(.symbols) {
+  transition:
+    rotate 0.62s var(--ease),
+    scale 0.33s;
+}
+#centerView:disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+#centerView:enabled:hover svg {
+  rotate: 90deg;
+}
+#centerView:active svg {
+  scale: 0.78;
+}
+nav[data-liquid='track'] {
+  background-color: #321e1559;
+}
+nav button {
+  width: clamp(60px, 5.15vw, 90px);
+}
+.tools {
+  gap: 11px;
+}
+.fallback #centerView,
+.fallback .dragHint {
+  display: none;
+}
+.fallback #status {
+  background: #2e1b1288;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+[hidden] {
+  display: none !important;
+}
+#sheet,
+.veil {
+  position: fixed;
+  inset: 0;
+}
+#sheet {
+  z-index: 3;
+}
+#sheet[inert] {
+  pointer-events: none;
+}
+.veil {
+  background: linear-gradient(90deg, #1708041c, #220f085e);
+  backdrop-filter: blur(4px);
+}
+#details {
+  position: absolute;
+  right: var(--guide);
+  top: calc(var(--top) + 79px);
+  bottom: var(--top);
+  width: min(510px, 45vw);
+  border-radius: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(ellipse at 5% 0%, #fffdf7, #f8f2e8 58%, #f0e5d7);
+  box-shadow:
+    0 18px 60px -24px #17070277,
+    inset 0 1px #fff9;
+  color: var(--ink);
+  padding: clamp(23px, 3.65vh, 60px) clamp(26px, 3.2vw, 55px);
+  font-size: clamp(14px, 1.02vw, 17px);
+  line-height: 1.9;
+  scrollbar-width: thin;
+  color-scheme: light;
+}
+#details:focus-visible {
+  outline-offset: 3px;
+  outline-color: var(--cream);
+}
+.paper-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.paper-top .icon[data-liquid] {
+  width: 38px;
+  height: 38px;
+}
+#details article {
+  padding: 0;
+}
+@media (max-height: 700px) {
+  #sheet-title {
+    margin: 8px 0 13px;
+  }
+  #details {
+    top: calc(var(--top) + 60px);
+  }
+}
+
+/* Keep the optical mask on its own layer before the first spring movement. */
+nav[data-liquid='track'] > .liquid-skin {
+  will-change: transform;
+  contain: strict;
+}
+/* Keep the four-character controls at a stable lens size while changing stops. */
+#enter {
+  min-width: 10.6em;
+}
+
+.station,
+.return {
+  will-change: opacity, transform;
+}
+.station .liquid-skin,
+.return .liquid-skin {
+  will-change: transform;
+  contain: strict;
+}
+
+/* Lay out the two inert paper surfaces behind the opaque room while the
+   scene is loading. They keep their hidden state and never capture input.
+   After the first pose, the normal [hidden] rule owns display again. */
+body:not(.ready):not(.fallback) :is(#gallery, #sheet)[hidden] {
+  display: block !important;
+  z-index: -2;
+  pointer-events: none;
+  will-change: transform;
+}
+body:not(.ready):not(.fallback) #sheet[hidden] #projects {
+  display: block !important;
+}
+body:not(.ready):not(.fallback) #sheet[hidden] .veil {
+  display: none;
+}

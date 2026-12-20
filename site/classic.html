@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f4f5f4" />
+    <title>秋予长安 · 摄影、剪辑与 Vibe Coding</title>
+    <meta
+      name="description"
+      content="秋予长安的个人作品集：摄影、剪辑、品牌样片与 Vibe Coding 小工具。可接约拍、视频剪辑、样机拍摄与小工具开发。"
+    />
+
+    <link rel="stylesheet" href="site.css?v=20261214" />
+    <link rel="stylesheet" href="home.css?v=20261218.5" />
+    <link rel="stylesheet" href="featured.css?v=20261218.5" />
+    <link rel="stylesheet" href="hero.css?v=20261216" />
+    <link rel="stylesheet" href="navigation.css?v=20261214" />
+    <link rel="stylesheet" href="liquid.css?v=20261214" />
+    <link rel="stylesheet" href="timeline.css?v=20261216.1" />
+    <link rel="stylesheet" href="site-motion.css?v=20261216" />
+    <script defer src="site-motion.js?v=20261216"></script>
+    <script defer src="site.js?v=20261218.5"></script>
+    <script defer src="featured.js?v=20261218.5"></script>
+    <script defer src="glass.js?v=20261214"></script>
+    <script defer src="optics.js?v=20261214"></script>
+    <script defer src="home.js?v=20261214"></script>
+    <script defer src="liquid.js?v=20261214"></script>
+    <script defer src="timeline.js?v=20261216.2"></script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  </head>
+
+  <body class="home has-timeline">
+    <a class="skip" href="#content">跳到正文</a>
+
+    <header class="mast">
+      <a class="identity" aria-label="秋予长安，首页" href="#hero"
+        ><svg
+          class="mark"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <circle cx="20" cy="20" r="18" />
+          <path
+            d="M20 2 9.6 20M35.6 11H14.8M35.6 29 25.2 11M20 38l10.4-18M4.4 29h20.8M4.4 11l10.4 18"
+          /></svg
+        ><span>秋予长安</span></a
+      >
+      <nav class="nav" data-liquid="track" aria-label="主导航">
+        <a href="#hero" aria-current="page">首页</a>
+        <a href="works/index.html">作品</a>
+        <a href="projects/index.html">项目</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <a class="nav-cta" data-liquid="smoke" href="#contact"
+        >联系我 <span aria-hidden="true">↗</span></a
+      >
+    </header>
+
+    <nav
+      class="chapter-rail timeline"
+      data-timeline
+      data-section-index
+      aria-label="页面章节"
+    >
+      <a href="#hero"><b>首屏</b><span class="timeline-dot" aria-hidden="true"></span></a>
+      <a href="#works"><b>作品</b><span class="timeline-dot" aria-hidden="true"></span></a>
+      <a href="#projects"><b>项目</b><span class="timeline-dot" aria-hidden="true"></span></a>
+      <a href="#about-intro"><b>关于</b><span class="timeline-dot" aria-hidden="true"></span></a>
+      <a href="#services"><b>服务</b><span class="timeline-dot" aria-hidden="true"></span></a>
+      <a href="#contact"><b>联系</b><span class="timeline-dot" aria-hidden="true"></span></a>
+    </nav>
+
+    <main id="content" tabindex="-1">
+      <section id="hero" class="hero" aria-labelledby="hero-name" data-hero>
+        <canvas class="dot-field" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="hero-kicker" lang="en"><i aria-hidden="true"></i>QIUYU CHANGAN</p>
+          <h1 class="home-name" id="hero-name" aria-label="秋予长安">
+            <span aria-hidden="true">秋</span><span aria-hidden="true">予</span
+            ><span aria-hidden="true">长</span><span aria-hidden="true">安</span>
+          </h1>
+          <p class="manifesto">平平淡淡，就是幸福的底色</p>
+          <a class="action explore" data-liquid="clear" href="#works"
+            >向下探索
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v17m-7-7 7 7 7-7" />
+            </svg>
+          </a>
+        </div>
+        <button
+          class="sculpture"
+          type="button"
+          aria-label="变换玻璃形态，当前为回环"
+          aria-describedby="glass-guide"
+          disabled
+        >
+          <canvas class="glass" width="640" height="640" aria-hidden="true"></canvas>
+        </button>
+        <div class="hero-foot">
+          <div id="glass-guide">
+            <span class="form-count" aria-live="polite">01 / 03</span
+            ><i aria-hidden="true"></i
+            ><span class="touch-hint">拖动旋转 · 轻点变形</span
+            ><span class="mouse-hint">拖动旋转 · 点击变形</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap home-body">
+        <section id="works" class="home-section feature" aria-labelledby="works-title" aria-roledescription="轮播">
+          <div class="feature-heading">
+            <span class="section-mark" lang="en">02 / Photography</span>
+            <h2 id="works-title">精选摄影</h2>
+            <span class="feature-count" aria-hidden="true"><b>01</b><i></i>09</span>
+          </div>
+          <div class="feature-stage">
+            <a class="feature-image" href="assets/featured/P008/786.webp" aria-label="放大查看 · 回望" aria-haspopup="dialog" draggable="false">
+              <span class="feature-track">
+                <span class="feature-print"><img src="assets/featured/P008/small.webp" alt="竹篮和青蓝纱线下，身着浅色衣裙的女孩回望镜头" loading="lazy" decoding="async" draggable="false" width="480" height="720"></span>
+              </span>
+              <span class="feature-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span>
+            </a>
+          </div>
+          <div class="feature-footer">
+            <div class="feature-caption">
+              <h3>回望</h3>
+              <span>花神 · 贵州阿哈湖</span>
+            </div>
+            <div class="feature-buttons" hidden>
+              <button type="button" data-act="prev" data-liquid="clear" aria-label="上一张" title="上一张"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+              <button type="button" data-act="play" data-liquid="smoke" aria-label="暂停轮播" title="暂停轮播"><span class="feature-playmark" aria-hidden="true"><i></i><i></i></span></button>
+              <button type="button" data-act="next" data-liquid="clear" aria-label="下一张" title="下一张"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            </div>
+            <a class="feature-series" href="works/index.html?series=huashan#portrait">查看系列 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+            <span class="feature-progress" aria-hidden="true" hidden><i></i></span>
+          </div>
+          <span class="feature-announce" role="status" aria-atomic="true"></span>
+          <dialog class="feature-viewer" aria-label="摄影大图">
+            <div class="feature-screen"></div>
+            <div class="feature-viewbar">
+              <div class="feature-viewmeta"><span class="feature-count" aria-hidden="true"><b>01</b><i></i>09</span> <strong>回望</strong></div>
+              <div class="feature-buttons">
+              <button type="button" data-act="prev" data-liquid="clear" aria-label="上一张" title="上一张"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+              <button type="button" data-act="next" data-liquid="clear" aria-label="下一张" title="下一张"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+              <button type="button" data-act="close" data-liquid="smoke" aria-label="关闭大图" title="关闭大图"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+              </div>
+            </div>
+            <span class="feature-announce" role="status" aria-atomic="true"></span>
+          </dialog>
+          <div class="feature-notice" hidden>
+            <span role="status"></span><button type="button" hidden>重试</button>
+          </div>
+          <script type="application/json" id="featured-photos">
+{
+  "widths": [
+    333,
+    344,
+    355,
+    367,
+    379,
+    390,
+    403,
+    417,
+    431,
+    446,
+    461,
+    477,
+    493,
+    510,
+    527,
+    545,
+    564,
+    583,
+    603,
+    624,
+    645,
+    667,
+    690,
+    714,
+    739,
+    764,
+    786
+  ],
+  "photos": [
+    {
+      "id": "P008",
+      "title": "回望",
+      "alt": "竹篮和青蓝纱线下，身着浅色衣裙的女孩回望镜头",
+      "ratio": 0.666667,
+      "series": "花神 · 贵州阿哈湖",
+      "link": "works/index.html?series=huashan#portrait"
+    },
+    {
+      "id": "P039",
+      "title": "檐下河湾",
+      "alt": "深色屋檐和红灯之间，碧绿的河面绕过树林",
+      "ratio": 1.5,
+      "series": "风光",
+      "link": "works/index.html#landscape"
+    },
+    {
+      "id": "P028",
+      "title": "叶后侧脸",
+      "alt": "深色头发旁，橙色秋叶掠过女孩的侧脸",
+      "ratio": 1.352993,
+      "series": "日常人像",
+      "link": "works/index.html?series=daily#portrait"
+    },
+    {
+      "id": "P042",
+      "title": "水边白鸽",
+      "alt": "白鸽停在水边的金属台面上",
+      "ratio": 1.5,
+      "series": "风光",
+      "link": "works/index.html#landscape"
+    },
+    {
+      "id": "P048",
+      "title": "一叶浮水",
+      "alt": "水面上的浅色落叶，下方隐约可见锦鲤与树影",
+      "ratio": 1.5,
+      "series": "风光",
+      "link": "works/index.html#landscape"
+    },
+    {
+      "id": "P024",
+      "title": "灯下伸手",
+      "alt": "暖色灯笼和木柱前，盛装女孩朝镜头伸手",
+      "ratio": 0.666667,
+      "series": "花神 · 贵州阿哈湖",
+      "link": "works/index.html?series=huashan#portrait"
+    },
+    {
+      "id": "P049",
+      "title": "金色树冠",
+      "alt": "阳光穿过层叠的金色树叶，细枝间露出一片红叶",
+      "ratio": 1.5,
+      "series": "风光",
+      "link": "works/index.html#landscape"
+    },
+    {
+      "id": "P035",
+      "title": "桥与天空",
+      "alt": "蓝天和树梢之间，一座桥斜穿画面",
+      "ratio": 0.666667,
+      "series": "风光",
+      "link": "works/index.html#landscape"
+    },
+    {
+      "id": "P026",
+      "title": "城市背影",
+      "alt": "浅色树干和街道之间，长发女孩背向镜头",
+      "ratio": 1.5,
+      "series": "日常人像",
+      "link": "works/index.html?series=daily#portrait"
+    }
+  ]
+}
+          </script>
+        </section>
+
+        <!-- 03 个人项目 · 首页只列项目；详情统一放在 projects/index.html 项目仓库。 -->
+        <section id="projects" class="home-section" aria-labelledby="projects-title">
+          <div class="section-head">
+            <span class="section-mark">03 / PROJECTS</span>
+            <h2 id="projects-title">个人项目</h2>
+            <a class="reel-more" href="projects/index.html"
+              >项目仓库 <span aria-hidden="true">→</span></a
+            >
+          </div>
+
+          <div class="project-index">
+            <a
+              class="project-index-item"
+              href="https://changan-pity.github.io/physics-lab/"
+              data-reveal
+            >
+              <figure class="project-index-media project-index-media--chart">
+                <svg
+                  class="project-chart"
+                  viewBox="0 0 520 360"
+                  role="img"
+                  aria-label="相位法 L–n 关系：10 个默认示例数据点与线性拟合，斜率 8.585 毫米，r² 1.00000"
+                >
+                  <g class="chart-grid">
+                    <line x1="58" y1="312.00" x2="496" y2="312.00" />
+                    <text x="48" y="315.50" text-anchor="end">20</text>
+                    <line x1="58" y1="242.50" x2="496" y2="242.50" />
+                    <text x="48" y="246.00" text-anchor="end">40</text>
+                    <line x1="58" y1="173.00" x2="496" y2="173.00" />
+                    <text x="48" y="176.50" text-anchor="end">60</text>
+                    <line x1="58" y1="103.50" x2="496" y2="103.50" />
+                    <text x="48" y="107.00" text-anchor="end">80</text>
+                    <line x1="58" y1="34.00" x2="496" y2="34.00" />
+                    <text x="48" y="37.50" text-anchor="end">100</text>
+                  </g>
+                  <g class="chart-axis">
+                    <line x1="58" y1="312.00" x2="496" y2="312.00" />
+                    <line x1="58" y1="34" x2="58" y2="312.00" />
+                    <line x1="58.00" y1="312.00" x2="58.00" y2="317.00" />
+                    <text x="58.00" y="332.00" text-anchor="middle">1</text>
+                    <line x1="155.33" y1="312.00" x2="155.33" y2="317.00" />
+                    <text x="155.33" y="332.00" text-anchor="middle">3</text>
+                    <line x1="252.67" y1="312.00" x2="252.67" y2="317.00" />
+                    <text x="252.67" y="332.00" text-anchor="middle">5</text>
+                    <line x1="350.00" y1="312.00" x2="350.00" y2="317.00" />
+                    <text x="350.00" y="332.00" text-anchor="middle">7</text>
+                    <line x1="447.33" y1="312.00" x2="447.33" y2="317.00" />
+                    <text x="447.33" y="332.00" text-anchor="middle">9</text>
+                  </g>
+                  <line
+                    class="chart-fit"
+                    pathLength="1"
+                    x1="58.00"
+                    y1="311.99"
+                    x2="496.00"
+                    y2="43.49"
+                  />
+                  <g class="chart-points">
+                    <circle cx="58.00" cy="312.00" r="3.1" />
+                    <circle cx="106.67" cy="282.15" r="3.1" />
+                    <circle cx="155.33" cy="252.33" r="3.1" />
+                    <circle cx="204.00" cy="222.48" r="3.1" />
+                    <circle cx="252.67" cy="192.67" r="3.1" />
+                    <circle cx="301.33" cy="162.82" r="3.1" />
+                    <circle cx="350.00" cy="133.00" r="3.1" />
+                    <circle cx="398.67" cy="103.15" r="3.1" />
+                    <circle cx="447.33" cy="73.34" r="3.1" />
+                    <circle cx="496.00" cy="43.49" r="3.1" />
+                  </g>
+                  <text class="chart-title" x="58" y="20">相位法 L–n 关系</text>
+                  <text class="chart-sub" x="58" y="37">斜率 = λ = 8.585 mm · r² = 1.00000</text>
+                  <text class="chart-unit" x="496" y="20" text-anchor="end">L / mm</text>
+                  <text class="chart-unit" x="496" y="332.00" text-anchor="end">序号 n</text>
+                  <g class="chart-dots" transform="translate(468 52)">
+                    <circle cx="0" cy="0" r="1" />
+                    <circle cx="0" cy="6" r="1" />
+                    <circle cx="6" cy="0" r="1" />
+                    <circle cx="6" cy="6" r="1" />
+                    <circle cx="12" cy="0" r="1" />
+                    <circle cx="12" cy="6" r="1" />
+                  </g>
+                </svg>
+              </figure>
+              <div class="project-index-body">
+                <span class="metadata">数据工具</span>
+                <h3>物理实验工作台</h3>
+                <p>把测量读数整理成图表和报告的小工具。</p>
+              </div>
+              <span class="project-index-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="project-index-item" href="projects/index.html#artwork" data-reveal>
+              <figure class="project-index-media project-index-media--cover">
+                <img
+                  src="assets/haibara-study.webp"
+                  alt="灰原哀与黑猫的双色人物海报"
+                  width="1086"
+                  height="1448"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="project-index-body">
+                <span class="metadata">影像设计</span>
+                <h3>几何角色元素设计</h3>
+                <p>从一张壁纸到双色人物海报。</p>
+              </div>
+              <span class="project-index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+        <!-- 04 关于我 · 首页只放简介，完整内容在 about.html -->
+        <section id="about-intro" class="home-section" aria-labelledby="about-intro-title">
+          <div class="section-head">
+            <span class="section-mark">04 / ABOUT</span>
+            <h2 id="about-intro-title">关于我</h2>
+            <img
+              class="about-still"
+              src="assets/works/landscape/DSC04502.webp"
+              loading="lazy"
+              alt="远山与城市"
+              width="1600"
+              height="1067"
+            />
+          </div>
+          <div class="home-about">
+            <p>我是秋予长安，在南京读新能源材料与器件，也在校电视台拍片。</p>
+            <p>
+              镜头里有阿哈湖的树影、苗寨的日常，偶尔也有校园里的一场美食节。放下相机，我会用 Vibe
+              Coding 做些小工具，比如把实验课上的读数变成图表。
+            </p>
+            <a class="link" href="about.html">了解完整经历 →</a>
+          </div>
+        </section>
+
+        <!-- 05 服务 -->
+        <section id="services" class="home-section" aria-labelledby="services-title">
+          <div class="section-head">
+            <span class="section-mark">05 / SERVICES</span>
+            <h2 id="services-title">服务</h2>
+            <p class="section-lead">展开查看准备事项和交付内容。</p>
+          </div>
+          <div class="service-menu service-menu--home">
+            <details class="service-item" data-peek>
+              <summary>品牌与产品拍摄</summary>
+              <div class="service-panel">
+                <dl class="service-terms">
+                  <dt>你提供</dt>
+                  <dd>样机、产品与参考方向。</dd>
+                  <dt>我交付</dt>
+                  <dd>适合自媒体发布的图片或短片。</dd>
+                </dl>
+                <a class="service-cta" href="#contact">联系我 →</a>
+              </div>
+            </details>
+            <details class="service-item" data-peek>
+              <summary>人像约拍</summary>
+              <div class="service-panel">
+                <dl class="service-terms">
+                  <dt>你提供</dt>
+                  <dd>时间、地点与用途。</dd>
+                  <dt>我交付</dt>
+                  <dd>一组经过挑选与基础调色的照片。</dd>
+                </dl>
+                <a class="service-cta" href="#contact">联系我 →</a>
+              </div>
+            </details>
+            <details class="service-item" data-peek>
+              <summary>视频剪辑</summary>
+              <div class="service-panel">
+                <dl class="service-terms">
+                  <dt>你提供</dt>
+                  <dd>素材与参考方向。</dd>
+                  <dt>我交付</dt>
+                  <dd>一条适合指定平台发布的短片。</dd>
+                </dl>
+                <a class="service-cta" href="#contact">联系我 →</a>
+              </div>
+            </details>
+            <details class="service-item" data-peek>
+              <summary>工具与网页开发</summary>
+              <div class="service-panel">
+                <dl class="service-terms">
+                  <dt>你提供</dt>
+                  <dd>问题、使用场景与已有数据。</dd>
+                  <dt>我交付</dt>
+                  <dd>一个能运行、能继续迭代的小工具或页面。</dd>
+                </dl>
+                <a class="service-cta" href="#contact">联系我 →</a>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 06 联系 -->
+        <section id="contact" class="home-section contact-section" aria-labelledby="contact-title">
+          <div class="section-head">
+            <span class="section-mark">06 / CONTACT</span>
+            <h2 id="contact-title">有想法，<br />直接来聊。</h2>
+          </div>
+          <div class="contact-direct contact-direct--home">
+            <p class="contact-row">
+              <span class="contact-label">微信</span
+              ><span class="contact-value" id="home-wechat">PiTY006914</span>
+            </p>
+            <p class="contact-row">
+              <span class="contact-label">邮箱</span
+              ><a class="contact-value" href="mailto:pityforwork@gmail.com"
+                >pityforwork@gmail.com</a
+              >
+            </p>
+            <p class="contact-note">微信添加请备注来意；邮件请附合作目标、时间与已有素材。</p>
+            <div class="contact-actions">
+              <button class="action" type="button" hidden data-copy-from="home-wechat">
+                复制微信号
+              </button>
+              <a class="link" href="mailto:pityforwork@gmail.com">发邮件 →</a>
+            </div>
+            <p class="copy-status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="wrap foot home-foot">
+      <a class="foot-brand" href="#content">秋予长安 <span aria-hidden="true">↑</span></a>
+      <nav class="foot-links" aria-label="更多入口">
+        <a href="works/index.html">作品</a>
+        <a href="projects/index.html">项目</a>
+        <a href="about.html">关于</a>
+        <a class="footer-contact" href="#contact">联系我</a>
+      </nav>
+    </footer>
+  </body>
+</html>

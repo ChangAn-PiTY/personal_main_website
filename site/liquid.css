@@ -1,0 +1,155 @@
+/* Keep the glass behind the label and outside the pointer hit-test. */
+[data-liquid] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+[data-liquid]:not([data-liquid="track"]) {
+  border-radius: 999px;
+  position: relative;
+  z-index: 0;
+  color: #17202a;
+  background: transparent;
+}
+[data-liquid="track"] {
+  z-index: 0;
+  background: linear-gradient(115deg, #b6c3cc38, #c0cbd141 50%, #a8b9c432);
+  border-radius: 99px;
+  box-shadow:
+    inset 0 1px 3px #52627625,
+    inset 0 -1px 1px #fff,
+    0 0 0 1px #69778920,
+    0 2px 9px #50607709;
+}
+[data-liquid="track"],
+[data-liquid="track"] > :is(a, button),
+[data-drag] {
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-drag: none;
+}
+[data-liquid="smoke"]:not([data-liquid="track"]) {
+  color: white;
+  background: #27313a;
+}
+[data-liquid="smoke"]:has(.liquid-skin) {
+  background: transparent;
+}
+.liquid-skin {
+  --lx: 26%;
+  --ly: 20%;
+  --glint: -40deg;
+  --shine: 0.36;
+  --rim: #64778d70;
+  --caustic: #fff;
+  --mist: #f2f7f84f;
+  --lens: blur(2px);
+  position: absolute;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse 42% 97% at var(--lx) var(--ly),
+      rgb(255 255 255 / calc(var(--shine) * 0.8)),
+      transparent
+    ),
+    linear-gradient(160deg, #ffffff99, var(--mist) 40%, #e4eff349 67%, #fff8);
+  -webkit-backdrop-filter: blur(3px) saturate(145%);
+  backdrop-filter: var(--lens) saturate(146%) blur(0.5px);
+  box-shadow:
+    0 6px 14px -5px #293b5039,
+    0 1px 3px #253a5421,
+    inset 0 1px 1px 1px #fffffff2,
+    inset 0 -1px 2px #ffffffeb,
+    inset 1px -4px 5px -2px #778b9f77,
+    inset -2px 3px 7px -3px #7189a55e,
+    inset 0 -8px 15px -7px #fff;
+}
+[data-liquid="smoke"] > .liquid-skin {
+  --rim: #f4f9ff8c;
+  --caustic: #bdeeff;
+  background:
+    radial-gradient(
+      ellipse 56% 108% at var(--lx) var(--ly),
+      rgb(182 216 238 / calc(var(--shine) * 0.35)),
+      transparent
+    ),
+    linear-gradient(165deg, #202830f5, #13181ee8 58%, #303841ef);
+  box-shadow:
+    0 7px 16px -6px #141f2b6b,
+    0 1px 3px #19263969,
+    inset 0 1px 1px #ffffff96,
+    inset 2px 4px 5px -3px #e8f5ff57,
+    inset -1px -2px 4px -2px #d4eeff88,
+    inset 0 -7px 8px -7px #647487ad;
+}
+.liquid-skin::before,
+.liquid-skin::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  inset: 0;
+}
+.liquid-skin::before {
+  padding: 1.65px;
+  background: conic-gradient(
+    from var(--glint),
+    white 0deg,
+    #fafdff91 24deg,
+    transparent 53deg,
+    var(--rim) 76deg,
+    transparent 108deg,
+    #ffddc29e 143deg,
+    white 182deg,
+    transparent 212deg,
+    var(--rim) 265deg,
+    #8bdaff8c 294deg,
+    transparent 310deg,
+    #fff 355deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.liquid-skin::after {
+  opacity: 0;
+  background: radial-gradient(closest-side, transparent 58%, var(--caustic) 87%, transparent);
+  transform-origin: var(--lx) var(--ly);
+}
+[data-liquid="track"] > .liquid-skin {
+  background-color: #fff6;
+  border-radius: 999px;
+}
+.nav a[aria-current]::before {
+  background: #b7522e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-liquid="track"] > :is(a, button) {
+    transition: color 200ms ease;
+  }
+  .liquid-skin {
+    transition:
+      filter 260ms,
+      box-shadow 300ms;
+  }
+  [data-liquid]:active .liquid-skin {
+    filter: brightness(0.96) saturate(1.23);
+    transition-duration: 75ms;
+  }
+}
+@media (forced-colors: active) {
+  [data-liquid] {
+    outline: 1px solid ButtonText;
+  }
+  .liquid-skin {
+    display: none;
+  }
+  [aria-pressed="true"],
+  .nav [aria-current] {
+    text-decoration: underline;
+  }
+}

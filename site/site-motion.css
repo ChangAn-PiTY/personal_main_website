@@ -1,0 +1,196 @@
+/* All content remains visible with motion disabled. */
+@media (prefers-reduced-motion: no-preference) {
+  .mast {
+    view-transition-name: site-mast;
+  }
+  main {
+    view-transition-name: site-main;
+  }
+  /* The page background and the fixed mast never take the root snapshot's
+     movement. Only the reading column gets a short, finite entrance. */
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(site-mast),
+  ::view-transition-new(site-mast) {
+    animation: none;
+  }
+  /* Home main and works main have different content boxes; letting the
+     default group geometry animate would slide/scale the reading column. */
+  ::view-transition-group(site-main),
+  ::view-transition-group(site-mast) {
+    animation: none;
+  }
+  ::view-transition-old(site-main) {
+    animation: none;
+    opacity: 0;
+  }
+  ::view-transition-new(site-main) {
+    animation: page-in 0.28s var(--ease) both;
+  }
+  :root {
+    scroll-behavior: smooth;
+  }
+  .mast {
+    transition:
+      background-color 0.35s,
+      color 0.32s,
+      border-color 0.3s;
+  }
+  .mast::after {
+    transition: opacity 0.24s;
+  }
+  .identity:hover .mark {
+    transform: rotate(60deg);
+  }
+  .mark,
+  .service-item summary::after,
+  .reel-more span,
+  .project-index-arrow,
+  .reel-caption i {
+    transition: transform 0.45s var(--ease);
+  }
+  .nav a::after,
+  .link::after,
+  .reel-more::after,
+  .section-index a::after,
+  .service-cta::after {
+    transition: transform 0.35s var(--ease);
+  }
+  :is(
+    button,
+    .action,
+    .glass-control,
+    .nav-cta,
+    .play-icon,
+    .round,
+    .series-tab
+  ) {
+    transition:
+      scale 0.36s var(--return),
+      color 0.28s,
+      background-color 0.28s,
+      opacity 0.35s;
+  }
+  :is(button, .action, .glass-control, .nav-cta, .round):active {
+    scale: 0.955;
+    transition-duration: 65ms;
+  }
+  :is(.action, .nav-cta, .glass-control, .bili-play):hover {
+    scale: 1.035;
+  }
+  .hero .action:hover span {
+    transform: translateY(3px);
+  }
+  .hero .action span {
+    transition: transform 0.32s;
+  }
+  .entered {
+    animation: rise 0.68s var(--ease) var(--stagger, 0s) backwards;
+  }
+  .entered.instant {
+    animation: none;
+  }
+  :is(.reel-card, .project-index-item, .sample-photo):nth-child(2) {
+    --stagger: 70ms;
+  }
+  :is(.reel-card, .sample-photo):nth-child(3) {
+    --stagger: 140ms;
+  }
+  .sample-photo:nth-child(4) {
+    --stagger: 210ms;
+  }
+  .entered .chart-fit {
+    animation: draw 1.18s var(--ease) 0.22s backwards;
+  }
+  .reel-image > img,
+  .project-index-media > img,
+  .project-row img,
+  .sample-photo img,
+  .film-frame img {
+    transition: transform 0.85s var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .reel-card:hover img,
+    .project-index-item:hover img,
+    .project-row:hover img,
+    .sample-photo:hover img,
+    .film-frame:hover img {
+      transform: scale(1.045);
+    }
+    .project-index-item:hover .project-index-arrow,
+    .reel-card:hover .reel-caption i {
+      transform: translate(3px, -3px);
+    }
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .service-item::details-content {
+      height: 0;
+      overflow: clip;
+      interpolate-size: allow-keywords;
+      transition:
+        height 0.44s var(--ease),
+        content-visibility 0.44s allow-discrete;
+    }
+    .service-item[open]::details-content {
+      height: auto;
+    }
+  }
+  .service-item[open] .service-panel,
+  .series-panel:not([hidden]),
+  .player[open] .player-panel {
+    animation: rise 0.46s var(--ease);
+  }
+  .art-sheet .upper {
+    transition: opacity 0.5s;
+  }
+  :is(.lightbox, .player)[open]::backdrop {
+    animation: fade 0.25s ease;
+  }
+  .work-ring[data-ready] .work-ring-card {
+    transition:
+      transform 0.64s var(--ease),
+      opacity 0.44s;
+  }
+  .work-ring[data-ready] [data-far] {
+    transition: none;
+  }
+  @media (max-width: 760px) {
+    .entered {
+      animation-delay: 0s;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-new(*),
+  ::view-transition-old(*) {
+    animation: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0.84;
+    transform: translateY(7px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}

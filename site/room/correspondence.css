@@ -1,0 +1,391 @@
+/* Leave the actual tea set and the live radio exposed to the left of the paper. */
+#sheet:is([data-kind='services'], [data-kind='contact']) .veil {
+  backdrop-filter: none;
+  background: linear-gradient(90deg, #1e0b0206 30%, #28120648 70%, #27140c61);
+}
+#sheet:is([data-kind='services'], [data-kind='contact']) #details {
+  inset: clamp(60px, 9.1vh, 152px) 8.8vw 0 auto;
+  margin: auto 0;
+  width: min(43vw, 74vh, 955px);
+  height: fit-content;
+  max-height: 78vh;
+  border-radius: 4px 10px 7px 4px;
+  font-size: clamp(13px, min(1.1vw, 1.9vh), 23px);
+  padding: 0;
+  color: #3e291e;
+  background: #f9f1df url('assets/paper-grain.webp');
+  box-shadow:
+    -1px 3px #cbaa7c,
+    0 6px #efdfbd,
+    -3px 9px #bc946e,
+    0 33px 84px -16px #26100598;
+  --accent: #934527;
+}
+#sheet:is([data-kind='services'], [data-kind='contact']) .paper-top {
+  right: 1.2em;
+  top: 1.2em;
+}
+#details #services,
+#details #contact {
+  padding: 2.5em 3.15em 2.65em;
+  position: relative;
+}
+#services:before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0.76em 0.83em;
+  border: 1px solid #b689503e;
+  outline: 1px solid #b6895019;
+  outline-offset: 3px;
+}
+#services .running,
+#contact .running {
+  color: var(--accent);
+  letter-spacing: 0.17em;
+  line-height: 1.4;
+}
+.tea-heading {
+  position: relative;
+  padding-bottom: 1.5em;
+}
+#services h3,
+#contact h3 {
+  font: 500 2.62em/1.3 var(--song);
+  letter-spacing: 0.1em;
+  margin: 0.36em 0 0;
+}
+.tea-heading svg.tea-ink {
+  position: absolute;
+  right: 2.4em;
+  bottom: 1.45em;
+  width: 8.5em;
+  height: auto;
+  stroke: var(--accent);
+  stroke-width: 1.65;
+}
+.wisp {
+  stroke-width: 1.3;
+  stroke-dasharray: 33 16;
+  animation: steam-ink 4s linear infinite;
+}
+@keyframes steam-ink {
+  to {
+    stroke-dashoffset: -49;
+  }
+}
+.tea-menu details {
+  border-top: 1px solid #6d523d4f;
+}
+.tea-menu details:last-child {
+  border-bottom: 1px solid #6d523d4f;
+}
+.tea-menu summary {
+  display: flex;
+  gap: 0.94em;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+  padding: 0.81em 0.22em;
+  font: 500 1.25em/1.42 var(--song);
+  letter-spacing: 0.065em;
+  transition:
+    color 0.24s,
+    padding 0.4s var(--ease);
+}
+.tea-menu summary::-webkit-details-marker {
+  display: none;
+}
+.tea-menu summary span {
+  transition: translate 0.38s var(--ease);
+}
+.tea-menu summary:hover span {
+  translate: 0.32em 0;
+}
+.tea-menu summary:active span {
+  translate: 0.15em 0.12em;
+}
+.tea-menu summary svg:not(.symbols) {
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--accent);
+  stroke-width: 1.4;
+}
+.tea-menu summary i {
+  margin-left: auto;
+  position: relative;
+  width: 0.88em;
+  height: 1px;
+  background: currentColor;
+}
+.tea-menu summary i:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  rotate: 90deg;
+  transition: rotate 0.45s var(--ease);
+}
+.tea-menu details[open] i:after {
+  rotate: 0deg;
+}
+.tea-menu details[open] summary,
+.tea-menu summary:hover {
+  color: var(--accent);
+}
+.tea-menu dl {
+  margin: -0.16em 0 1.25em 2.95em;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: baseline;
+  gap: 0.37em 1.2em;
+  font-size: 1em;
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+}
+.tea-menu dt {
+  color: #936344;
+  font-size: 0.92em;
+}
+.tea-menu dd {
+  margin: 0;
+  color: #514238;
+}
+.tea-footer,
+.letter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65em;
+  margin-top: 1.75em;
+}
+.tea-footer small,
+.letter-footer small {
+  font: 400 0.92em/1.6 var(--ui);
+  letter-spacing: 0.07em;
+  color: #755946;
+}
+#inquire,
+#compose {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2em;
+  background: var(--accent);
+  color: #fff8e9;
+  border-radius: 30em;
+  padding: 0.92em 1.48em;
+  line-height: 1.4;
+  box-shadow: 0 5px 14px -6px #6f331a82;
+  transition:
+    translate 0.35s var(--ease),
+    box-shadow 0.3s,
+    scale 0.24s;
+}
+:is(#inquire, #compose) svg:not(.symbols) {
+  width: 1.28em;
+  height: 1.28em;
+  transition:
+    translate 0.32s var(--ease),
+    rotate 0.37s var(--ease);
+}
+:is(#inquire, #compose):focus-visible {
+  outline-color: var(--accent);
+}
+:is(#inquire, #compose):hover {
+  translate: 0 -2px;
+  box-shadow: 0 10px 20px -6px #5021125c;
+}
+:is(#inquire, #compose):hover svg {
+  translate: 4px 0;
+}
+#compose:hover svg {
+  translate: 3px -3px;
+  rotate: 6deg;
+}
+:is(#inquire, #compose):active {
+  scale: 0.96;
+}
+#sheet[data-kind='contact'] #details {
+  width: min(45vw, 83vh, 1040px);
+  --accent: #23594f;
+  box-shadow:
+    0 2px 0 #c9a585,
+    0 24px 70px -9px #3a130889;
+  background-color: #f8efda;
+  border-radius: 5px;
+  overflow: auto;
+}
+#details #contact {
+  padding: 2.85em 3em 3.8em;
+}
+.airmail {
+  position: absolute;
+  height: 0.52em;
+  inset: 0 0 auto;
+  background: repeating-linear-gradient(
+    -58deg,
+    #bb593d 0 12px,
+    transparent 12px 20px,
+    #406758 20px 32px,
+    transparent 32px 40px
+  );
+}
+#contact h3 {
+  font-size: 2.8em;
+  letter-spacing: 0.07em;
+  line-height: 1.23;
+  color: #253f38;
+}
+.postmark {
+  position: absolute;
+  top: 4.16em;
+  right: 3.6em;
+  width: 13.25em;
+  aspect-ratio: 210/130;
+  rotate: 7deg;
+  background: url('assets/nanjing.svg') center/contain no-repeat;
+}
+.contact-topic {
+  display: flex;
+  gap: 1.5em;
+  align-items: center;
+  margin: 1.5em 0 1.45em;
+  color: #74523c;
+  letter-spacing: 0.04em;
+}
+#returnOffer {
+  font-size: 0.92em;
+  line-height: 1.5;
+  color: #274f40;
+  border-bottom: 1px solid #96704e8c;
+  transition:
+    translate 0.25s,
+    scale 0.25s;
+}
+#returnOffer:active {
+  scale: 0.95;
+}
+#returnOffer:is(:hover, :focus-visible) {
+  translate: -3px 0;
+}
+.channels {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+}
+.channels > div {
+  border-block: 1px solid #673c2b35;
+  display: grid;
+  grid-template-columns: 3.1em 1fr auto;
+  align-items: center;
+  gap: 0.58em;
+  padding: 1.06em 0;
+}
+.channels > div + div {
+  border-top: 0;
+}
+.channels dt {
+  font-size: 0.95em;
+  color: #836448;
+  letter-spacing: 0.14em;
+}
+.channels dd {
+  margin: 0;
+}
+#wechat,
+#email {
+  font:
+    500 1.2em/1.45 Georgia,
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.02em;
+  user-select: all;
+  color: #243f38;
+}
+#email:hover {
+  color: #a4472a;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+button.copy-action[data-liquid] {
+  font-size: 0.96em;
+  gap: 0.5em;
+  padding: 0 1.1em;
+  height: 2.8em;
+  color: var(--accent);
+  min-width: 9.4em;
+}
+.copy-action[data-liquid] > .liquid-skin {
+  transition: background-color 0.3s;
+}
+#contact button.copy-action.done > .liquid-skin {
+  background-color: #b9d9bec9;
+  --rim: #2a675947;
+}
+#contact button.copy-action.done {
+  color: #154432;
+}
+.copy-action .copy-sign:not(.symbols) {
+  width: 1.18em;
+  height: 1.18em;
+}
+.copy-action .copy-sign g {
+  transform-origin: center;
+  transition:
+    scale 0.25s,
+    opacity 0.24s;
+}
+.copy-action .tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.34s;
+}
+.copy-action.done g {
+  scale: 0.2;
+  opacity: 0;
+}
+.copy-action.done .tick {
+  stroke-dashoffset: 0;
+  transition-delay: 0.13s;
+}
+.copy-label {
+  display: grid;
+  height: 1.56em;
+  line-height: 1.56em;
+  overflow: hidden;
+  transition: color 0.26s;
+}
+.copy-label span {
+  display: block;
+  transition: translate 0.46s var(--ease);
+}
+.copy-action.done .copy-label span {
+  translate: 0 -100%;
+}
+.copy-result {
+  position: absolute;
+  inset: auto 3em 1.1em;
+  color: #81422a;
+  font-size: 0.94em;
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+@media (max-aspect-ratio: 3/2) {
+  #sheet:is([data-kind='services'], [data-kind='contact']) #details {
+    width: 51vw;
+    right: 5vw;
+    font-size: clamp(12px, 1.14vw, 20px);
+  }
+}
+@media (max-height: 700px) {
+  #sheet:is([data-kind='services'], [data-kind='contact']) #details {
+    font-size: 12px;
+    max-height: 76vh;
+  }
+  #details #services {
+    padding: 2em 2.6em;
+  }
+  .tea-menu summary {
+    padding-block: 0.68em;
+  }
+}
